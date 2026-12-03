@@ -6,8 +6,9 @@ description: What the AR World Map is, how the room scan creates it, how to tell
 
 import Icon from '@site/src/components/Icon'
 import useBaseUrl from '@docusaurus/useBaseUrl'
-import CoordinateSpace from '@site/src/components/diagrams/CoordinateSpace'
-import Relocalization from '@site/src/components/diagrams/Relocalization'
+import ScanHub from '@site/src/components/diagrams/ScanHub'
+import PictureSteps from '@site/src/components/PictureSteps'
+import Figure from '@site/src/components/Figure'
 
 # <Icon name="target" size="1em" /> AR World Map
 
@@ -21,19 +22,20 @@ The **AR World Map** is the set of visual feature points that lets a device reco
 
 ## <Icon name="room" size="1em" /> One coordinate space per room
 
-**Everything starts with the [room scan](../lifecycle/discovery/room-scan).** The first LiDAR scan of a room does two things at once:
-
-1. It builds the **3D model** of the room.
-2. It establishes the room's **coordinate space** — an origin and axes — and saves the **AR World Map**: the visual feature points a device uses to recognise the room on a later visit.
-
-Both come from that one scan. Until a room has been scanned it has no coordinate space and no AR Map, so nothing captured in it can be positioned in 3D.
-
-Everything captured afterwards is **anchored to that same space**. A marker's `x, y, z`, an acoustic measurement's position, and an AR-placed display all refer to the same origin — which is exactly why they can be shown together, compared, and combined in BMR Studio.
+**Everything starts with the [room scan](../lifecycle/discovery/room-scan).**
 
 <div className="diagram-card">
-  <CoordinateSpace />
-  <p className="diagram-caption">Every capture is pinned to the room's shared origin — so it all lines up later.</p>
+  <ScanHub />
+  <p className="diagram-caption">The room scan creates the 3D model, the AR World Map and the room's one 0, 0, 0.</p>
 </div>
+
+The first LiDAR scan of a room creates three things at once:
+
+1. The **3D model** of the room.
+2. The **AR World Map**: the visual feature points a device uses to recognise the room on a later visit.
+3. The room's **coordinate system**: one 0, 0, 0 and one set of axes.
+
+Everything captured afterwards uses that same 0, 0, 0. A marker's `x, y, z`, an acoustic measurement's position and an AR-placed display all line up, so BMR Studio can show them together. Until a room has been scanned, nothing captured in it can be placed in 3D.
 
 ### <Icon name="smartphone" size="1em" /> The two states: with and without
 
@@ -87,12 +89,28 @@ Start **Acoustics**, an **AR design** or a **marker** in a room without a usable
 
 ## <Icon name="scan" size="1em" /> Why the app detects the room first
 
-A new **AR Design**, **marker** or **acoustic measurement** starts with the device not knowing where it is. It matches the camera view to the AR Map's feature points (*relocalization*) and recovers the room's coordinates. Without that match, new data can't be placed in 3D.
+When you open the camera, the phone does not know which room it is in or where it stands. BMR Mobile shows **Recognising this room** while it finds out. Once the room is recognised, the app uses that room's 3D scan, so everything lands in the right spot.
 
-<div className="diagram-card">
-  <Relocalization />
-  <p className="diagram-caption">Detection matches today's view to the AR Map saved by the scan, and recovers the coordinates.</p>
-</div>
+**Example: a marker on a wall socket, captured on two visits.**
+
+<PictureSteps tall steps={[
+  { title: 'Visit 1: scan with markers', caption: 'Each green dot is a marker, saved at its exact spot in the 3D scan.', image: '/img/release/2025-11-Marker-3D-view-1.png', alt: 'The 3D scan of a room in BMR Mobile with green dots on the walls where markers were captured' },
+  { title: 'Visit 2: Recognising this room', caption: 'Look around. The app compares the camera with the room\'s scan.', image: '/img/release/2026-09-room-recognition-1.jpg', alt: 'BMR Mobile showing Recognising this room, with the live camera on a door and 12% of room seen' },
+  { title: 'Room recognised', caption: 'The phone now knows which room it is in and where it stands.', image: '/img/release/2026-09-room-recognition-2.jpg', alt: 'BMR Mobile showing a large green tick and Room recognised' },
+  { title: 'Right spot, every time', caption: 'The marker photo sits on the socket where it was taken, in the 3D scan.', image: '/img/release/2025-11-Marker-3D-view-2.png', alt: 'A marker photo of a wall socket shown at its position inside the 3D scan' },
+]} />
+
+**AR Design works the same way.** A new design is built on this room's 3D scan. Recognising the room picks the right scan, so the displays you place sit on the real wall. In BMR Studio, the markers and the design then appear together in the same 3D room.
+
+<Figure
+  src="/img/design/studio-markers.jpg"
+  alt="BMR Studio showing a room's 3D model with a green marker dot on the table and a placed pair of displays on the wall"
+  caption="Markers and design in one 3D room in BMR Studio."
+/>
+
+:::note Without recognising the room
+If you tap **Skip positioning**, the phone starts from wherever you stand. Markers are saved as photos only, and an AR design uploads photos only. See [below](#-if-it-still-cant-find-the-room).
+:::
 
 ### What you see
 
