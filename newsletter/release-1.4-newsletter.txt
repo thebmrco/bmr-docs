@@ -1,0 +1,35 @@
+BETTERMEETINGROOMS — Release 1.4: what's new
+
+Our July release brings three highlights we think you'll feel straight
+away — faster equipment setup, a clearer picture of your room acoustics,
+and smarter room recognition on mobile that ties it all together.
+
+
+01 · WEB — DEFAULT ROOM CONFIGURATOR
+Place recommended equipment from your Default Room Configuration straight
+into the room from the Guidelines panel — no switching to the Catalog. See
+which guideline categories are fulfilled and which items are still missing,
+and place anything below guidelines in a single click.
+
+
+02 · WEB — SEE YOUR ACOUSTICS IN THE ROOM
+The acoustics page has been redesigned to put the overall acoustic score
+and average RT60 first. New this release: a room scan & measurement
+positions view that shows exactly where the speaker and each measurement
+point sat in the room — so a result is no longer just a number, it has a
+place.
+
+
+03 · BMR MOBILE — CONFIRM THE ROOM BEFORE YOU MEASURE
+The acoustic flow now recognises where you are. A Confirm Room step shows
+the room's scan thumbnail so you can verify you're in the right place
+before starting, and updated room detection pinpoints the speaker and
+measurement points as you go. That's the detection powering the new
+positions view on the Web — measure on mobile, see it placed on the plan.
+
+
+Read the full release notes:
+https://thebmrco.github.io/bmr-docs/docs/release-notes/2026-07-release-1.4-final
+
+You're receiving this because you use BETTERMEETINGROOMS.
+© 2026 BETTERMEETINGROOMS

@@ -1,0 +1,189 @@
+/*
+ * Credit calculator — drawn like the FactGrid (same panel, border and radius) and built on the docs'
+ * own tokens, so colour and dark mode follow the rest of the site.
+ */
+.root {
+  margin: 1.5rem 0 2rem;
+  border: 1px solid var(--bmr-beige-dark);
+  border-radius: var(--bmr-radius);
+  background: var(--bmr-beige);
+  overflow: hidden;
+}
+
+[data-theme='dark'] .root {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Infima stripes every second table row and makes tables scroll; this table is a form, so neither. */
+.root .table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+}
+
+.root .table tr,
+.root .table tr:nth-child(2n) {
+  background: transparent;
+  border: 0;
+}
+
+.root .table th,
+.root .table td {
+  border: 0;
+  border-top: 1px solid var(--bmr-beige-dark);
+  padding: 0.6rem 1rem;
+  vertical-align: middle;
+  text-align: left;
+  background: transparent;
+}
+
+[data-theme='dark'] .root .table th,
+[data-theme='dark'] .root .table td {
+  border-top-color: rgba(255, 255, 255, 0.12);
+}
+
+.root .table thead th {
+  border-top: 0;
+  padding-top: 0.9rem;
+  padding-bottom: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ifm-color-emphasis-600);
+}
+
+.root .table .group th {
+  padding-top: 0.75rem;
+  padding-bottom: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bmr-dark-green);
+}
+
+[data-theme='dark'] .root .table .group th {
+  color: var(--bmr-light-green);
+}
+
+.groupNote {
+  margin-left: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.root .table .item {
+  font-weight: 500;
+}
+
+.unit {
+  display: block;
+  margin-top: 0.1rem;
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.root .table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.input {
+  width: 5.5rem;
+  font: inherit;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--ifm-font-color-base);
+  background: var(--ifm-background-color);
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--bmr-radius-sm);
+  padding: 0.4rem 0.6rem;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.input:focus {
+  border-color: var(--ifm-color-primary);
+  box-shadow: 0 0 0 3px rgba(32, 107, 49, 0.15);
+}
+
+/* The result block: four numbers in a 2 × 2 grid under the table, the annual cost heaviest. Two columns at every width,
+   because the page column is narrow and a four-across strip wraps "Monthly equivalent". */
+.results {
+  margin: 0;
+  padding: 1.1rem 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem 1.5rem;
+  border-top: 1px solid var(--bmr-beige-dark);
+  background: var(--ifm-background-color);
+}
+
+[data-theme='dark'] .results {
+  border-top-color: rgba(255, 255, 255, 0.12);
+}
+
+.results dt {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ifm-color-emphasis-600);
+}
+
+.results dd {
+  margin: 0.2rem 0 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+
+.results dd.note {
+  margin-top: 0.1rem;
+  font-size: 0.82rem;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.strong dd:not(.note) {
+  font-size: 1.5rem;
+  color: var(--bmr-dark-green);
+}
+
+[data-theme='dark'] .strong dd:not(.note) {
+  color: var(--bmr-light-green);
+}
+
+@media (max-width: 480px) {
+  .root .table th,
+  .root .table td {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
+  .groupNote {
+    display: block;
+    margin-left: 0;
+  }
+
+  .input {
+    width: 4.5rem;
+  }
+
+  /* Keep "Monthly equivalent" on one line so the four numbers sit level. */
+  .results dt {
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+  }
+}
