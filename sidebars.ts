@@ -137,6 +137,7 @@ const sidebars: SidebarsConfig = {
         'catalog/requesting-items',
       ],
     },
+    area('Licensing & Pricing', [newDoc('licensing/index')]),
     {
       ...area('Trust, Security & Legal', [
         {type: 'doc' as const, id: 'trust/index', customProps: {guide: 'Admin'}},
@@ -262,6 +263,11 @@ const sidebars: SidebarsConfig = {
           ],
         },
       ],
+    },
+    {
+      type: 'category',
+      label: 'Licensing & Pricing',
+      items: [newDoc('licensing/index')],
     },
     {
       type: 'category',

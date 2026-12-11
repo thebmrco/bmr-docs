@@ -221,3 +221,101 @@ export function Facets({className}: {className?: string}) {
     </svg>
   );
 }
+
+/** A right-pointing arrow starting at (x, y), `len` long. */
+export function Arrow({x, y, len = 14, color = C.mid}: {x: number; y: number; len?: number; color?: string}) {
+  return (
+    <path
+      d={`M${x} ${y} H${x + len} M${x + len - 5} ${y - 5} L${x + len} ${y} L${x + len - 5} ${y + 5}`}
+      fill="none" stroke={color} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
+    />
+  );
+}
+
+/** A white card with a light-grey edge. */
+export function Card({x, y, w, h, rx = 4}: {x: number; y: number; w: number; h: number; rx?: number}) {
+  return <rect x={x} y={y} width={w} height={h} rx={rx} fill="#fff" stroke={C.grey} strokeWidth="1.5" />;
+}
+
+/** An exclamation mark in an orange circle: this needs attention. */
+export function WarnBadge({cx, cy, r = 9}: {cx: number; cy: number; r?: number}) {
+  return (
+    <>
+      <circle cx={cx} cy={cy} r={r} fill={C.warn} />
+      <rect x={cx - r * 0.11} y={cy - r * 0.56} width={r * 0.22} height={r * 0.62} rx={r * 0.11} fill="#fff" />
+      <circle cx={cx} cy={cy + r * 0.42} r={r * 0.13} fill="#fff" />
+    </>
+  );
+}
+
+/** A clock face showing time running; hands in the brand green. */
+export function Clock({cx, cy, r = 9}: {cx: number; cy: number; r?: number}) {
+  return (
+    <>
+      <circle cx={cx} cy={cy} r={r} fill={C.light} />
+      <circle cx={cx} cy={cy} r={r * 0.8} fill="#fff" />
+      <path
+        d={`M${cx} ${cy - r * 0.5} V${cy} L${cx + r * 0.36} ${cy + r * 0.22}`}
+        fill="none" stroke={C.brand} strokeWidth={r * 0.2} strokeLinecap="round" strokeLinejoin="round"
+      />
+    </>
+  );
+}
+
+/** A green pill button with a chevron: the one next step. */
+export function NextPill({x, y, w = 28, h = 10}: {x: number; y: number; w?: number; h?: number}) {
+  const cx = x + w / 2, cy = y + h / 2, s = h * 0.2;
+  return (
+    <>
+      <rect x={x} y={y} width={w} height={h} rx={h / 2} fill={C.brand} />
+      <path d={`M${cx - s} ${cy - s * 1.5} L${cx + s} ${cy} L${cx - s} ${cy + s * 1.5}`}
+        fill="none" stroke="#fff" strokeWidth={h * 0.16} strokeLinecap="round" strokeLinejoin="round" />
+    </>
+  );
+}
+
+/** Two 16:9 displays tight side by side, camera bar centred on top; w is the pair's width. */
+export function DisplayPair({x = 0, y = 0, w}: At & {w: number}) {
+  const dw = w / 2, dh = (dw * 9) / 16, b = Math.max(dw * 0.045, 1.2);
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      {[0, dw].map((dx) => (
+        <g key={dx}>
+          <rect x={dx} width={dw} height={dh} rx="1.6" fill={C.bezel} />
+          <rect x={dx + b} y={b} width={dw - 2 * b} height={dh - 2 * b} rx="0.8" fill={C.wash} />
+        </g>
+      ))}
+      <rect x={w / 2 - w * 0.09} y={-3.4} width={w * 0.18} height="4.2" rx="1.4" fill={C.bezel} />
+      <circle cx={w / 2} cy={-1.3} r="0.9" fill={C.silver} />
+    </g>
+  );
+}
+
+/**
+ * A meeting room from above, laid out the way BMR scores it: dual displays
+ * tight side by side on one wall with the camera bar centred on top, a table
+ * tapering away from them (wide end toward the displays), and every chair on
+ * the sides or far end so none has its back to the displays. `seats` colours
+ * the seven chairs: left side top to bottom, right side top to bottom, far end.
+ */
+export function RoomPlan({x = 0, y = 0, w, h, seats}: At & {w: number; h: number; seats?: string[]}) {
+  const s = Math.min(w, h * 0.8) * 0.1;
+  const dw = w * 0.17, dh = Math.max(h * 0.05, 1.8), top = h * 0.085;
+  const chairs: [number, number][] = [
+    [0.14, 0.38], [0.14, 0.53], [0.14, 0.68],
+    [0.86, 0.38], [0.86, 0.53], [0.86, 0.68],
+    [0.5, 0.9],
+  ];
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <rect width={w} height={h} rx={Math.min(w, h) * 0.07} fill={C.wash} />
+      <rect x={w / 2 - dw - 0.2} y={top} width={dw} height={dh} rx={dh * 0.3} fill={C.bezel} />
+      <rect x={w / 2 + 0.2} y={top} width={dw} height={dh} rx={dh * 0.3} fill={C.bezel} />
+      <rect x={w / 2 - dw * 0.4} y={top - dh * 0.85} width={dw * 0.8} height={dh * 0.7} rx={dh * 0.3} fill={C.brand} />
+      <polygon points={`${w * 0.27},${h * 0.25} ${w * 0.73},${h * 0.25} ${w * 0.6},${h * 0.8} ${w * 0.4},${h * 0.8}`} fill={C.dark} />
+      {chairs.map(([cx, cy], i) => (
+        <rect key={i} x={cx * w - s / 2} y={cy * h - s / 2} width={s} height={s} rx={s * 0.3} fill={seats?.[i] ?? C.mid} />
+      ))}
+    </g>
+  );
+}

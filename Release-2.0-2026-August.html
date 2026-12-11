@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Release 2.0 — August 2026 · BETTERMEETINGROOMS</title>
+<style>
+  /* ---------- Theme tokens (light is the bare :root) ---------- */
+  :root {
+    --bg: #eaf0ea;
+    --blob-a: rgba(34, 160, 94, 0.22);
+    --blob-b: rgba(16, 120, 80, 0.16);
+    --blob-c: rgba(120, 190, 150, 0.20);
+    --surface: rgba(255, 255, 255, 0.66);
+    --surface-2: rgba(255, 255, 255, 0.82);
+    --ink: #12201a;
+    --muted: #4f6459;
+    --faint: #728579;
+    --accent: #15803d;
+    --accent-2: #0e5f2c;
+    --accent-soft: rgba(21, 128, 61, 0.12);
+    --border: rgba(18, 40, 28, 0.12);
+    --border-glass: rgba(255, 255, 255, 0.7);
+    --shadow: 0 1px 2px rgba(18, 40, 28, .05), 0 16px 40px -18px rgba(18, 40, 28, .28);
+    --shadow-sm: 0 1px 2px rgba(18, 40, 28, .05), 0 8px 20px -14px rgba(18, 40, 28, .22);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0b110e;
+      --blob-a: rgba(52, 211, 153, 0.16);
+      --blob-b: rgba(16, 120, 80, 0.22);
+      --blob-c: rgba(20, 90, 60, 0.24);
+      --surface: rgba(22, 33, 27, 0.60);
+      --surface-2: rgba(26, 38, 31, 0.78);
+      --ink: #e8f0ea;
+      --muted: #a1b3a8;
+      --faint: #7c8e83;
+      --accent: #4ade80;
+      --accent-2: #86efac;
+      --accent-soft: rgba(74, 222, 128, 0.14);
+      --border: rgba(255, 255, 255, 0.10);
+      --border-glass: rgba(255, 255, 255, 0.09);
+      --shadow: 0 1px 2px rgba(0, 0, 0, .45), 0 22px 48px -20px rgba(0, 0, 0, .7);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 24px -16px rgba(0, 0, 0, .6);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0b110e;
+    --blob-a: rgba(52, 211, 153, 0.16);
+    --blob-b: rgba(16, 120, 80, 0.22);
+    --blob-c: rgba(20, 90, 60, 0.24);
+    --surface: rgba(22, 33, 27, 0.60);
+    --surface-2: rgba(26, 38, 31, 0.78);
+    --ink: #e8f0ea;
+    --muted: #a1b3a8;
+    --faint: #7c8e83;
+    --accent: #4ade80;
+    --accent-2: #86efac;
+    --accent-soft: rgba(74, 222, 128, 0.14);
+    --border: rgba(255, 255, 255, 0.10);
+    --border-glass: rgba(255, 255, 255, 0.09);
+    --shadow: 0 1px 2px rgba(0, 0, 0, .45), 0 22px 48px -20px rgba(0, 0, 0, .7);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 24px -16px rgba(0, 0, 0, .6);
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(60% 55% at 12% 4%, var(--blob-a), transparent 60%),
+      radial-gradient(55% 50% at 92% 8%, var(--blob-b), transparent 60%),
+      radial-gradient(70% 60% at 78% 96%, var(--blob-c), transparent 62%),
+      var(--bg);
+    background-attachment: fixed;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .wrap { max-width: 780px; margin: 0 auto; padding: 0 22px; }
+
+  /* ---------- Top bar ---------- */
+  header.bar {
+    position: sticky; top: 0; z-index: 20;
+    background: var(--surface-2);
+    backdrop-filter: blur(18px) saturate(1.5);
+    -webkit-backdrop-filter: blur(18px) saturate(1.5);
+    border-bottom: 1px solid var(--border);
+  }
+  .bar-in {
+    max-width: 780px; margin: 0 auto; padding: 12px 22px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .brand {
+    font-weight: 700; letter-spacing: .04em; font-size: .82rem;
+    color: var(--ink); display: inline-flex; align-items: center; gap: 9px;
+  }
+  .brand .dot {
+    width: 16px; height: 16px; border-radius: 5px;
+    background: linear-gradient(150deg, var(--accent), var(--accent-2));
+    box-shadow: inset 0 1px 1px rgba(255,255,255,.4);
+    flex: none;
+  }
+  .bar-right { display: inline-flex; align-items: center; gap: 12px; }
+  .ver-chip {
+    font-size: .72rem; font-weight: 650; letter-spacing: .02em;
+    color: var(--accent-2); background: var(--accent-soft);
+    border: 1px solid var(--border); border-radius: 999px; padding: 3px 10px;
+  }
+  .toggle {
+    appearance: none; cursor: pointer; color: var(--muted);
+    width: 34px; height: 34px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--surface);
+    display: inline-grid; place-items: center; padding: 0;
+    transition: color .18s ease, border-color .18s ease;
+  }
+  .toggle:hover { color: var(--ink); border-color: var(--accent); }
+  .toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .toggle svg { width: 17px; height: 17px; display: block; }
+  .toggle .moon { display: none; }
+  :root[data-theme="dark"] .toggle .moon { display: block; }
+  :root[data-theme="dark"] .toggle .sun { display: none; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .toggle .moon { display: block; }
+    :root:not([data-theme="light"]) .toggle .sun { display: none; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 68px 0 30px; }
+  .eyebrow {
+    text-transform: uppercase; letter-spacing: .16em; font-size: .72rem;
+    font-weight: 650; color: var(--accent); margin: 0 0 16px;
+  }
+  h1 {
+    font-size: clamp(2.5rem, 7vw, 3.9rem); line-height: 1.02;
+    letter-spacing: -.028em; font-weight: 700; margin: 0;
+    text-wrap: balance; color: var(--ink);
+  }
+  h1 .mo { display: block; color: var(--faint); font-weight: 600; letter-spacing: -.01em;
+           font-size: clamp(1.15rem, 3.4vw, 1.5rem); margin-top: 12px; }
+  .lede {
+    font-size: 1.16rem; color: var(--muted); max-width: 60ch;
+    margin: 22px 0 0; text-wrap: pretty;
+  }
+  .lede strong { color: var(--ink); font-weight: 650; }
+  .meta {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px;
+  }
+  .tag {
+    font-size: .8rem; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 999px; padding: 6px 13px;
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  }
+  .tag b { color: var(--ink); font-weight: 650; }
+
+  /* ---------- Section groups ---------- */
+  section.group { padding: 30px 0 6px; }
+  .group-label {
+    display: flex; align-items: center; gap: 14px; margin: 0 0 20px;
+  }
+  .group-label h2 {
+    font-size: .82rem; text-transform: uppercase; letter-spacing: .15em;
+    font-weight: 700; color: var(--ink); margin: 0; white-space: nowrap;
+  }
+  .group-label .sub { font-size: .82rem; color: var(--faint); font-weight: 500;
+    letter-spacing: .02em; text-transform: none; }
+  .group-label .rule { height: 1px; background: var(--border); flex: 1; }
+
+  /* ---------- Feature cards ---------- */
+  .stack { display: flex; flex-direction: column; gap: 16px; }
+  .card {
+    background: var(--surface);
+    backdrop-filter: blur(22px) saturate(1.6);
+    -webkit-backdrop-filter: blur(22px) saturate(1.6);
+    border: 1px solid var(--border-glass);
+    box-shadow: var(--shadow);
+    border-radius: 20px;
+    padding: 24px 26px;
+    transition: box-shadow .2s ease, transform .2s ease, border-color .2s ease;
+  }
+  .card:hover { box-shadow: var(--shadow); transform: translateY(-1px); border-color: var(--accent); }
+  .card h3 {
+    font-size: 1.24rem; font-weight: 680; letter-spacing: -.012em;
+    margin: 0 0 12px; color: var(--ink); line-height: 1.3;
+    display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+  }
+  .card p { margin: 0 0 14px; color: var(--ink); }
+  .card p:last-child, .card ul:last-child { margin-bottom: 0; }
+  .card .sub-h {
+    font-size: .74rem; text-transform: uppercase; letter-spacing: .12em;
+    font-weight: 650; color: var(--accent); margin: 20px 0 10px;
+  }
+  strong { font-weight: 650; }
+  code {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: .86em; background: var(--accent-soft); color: var(--accent-2);
+    padding: 1px 6px; border-radius: 6px;
+  }
+
+  /* bullets with a small square marker */
+  ul.feat { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+  ul.feat li { position: relative; padding-left: 20px; color: var(--ink); }
+  ul.feat li::before {
+    content: ""; position: absolute; left: 0; top: .62em;
+    width: 7px; height: 7px; border-radius: 2px;
+    background: linear-gradient(150deg, var(--accent), var(--accent-2));
+  }
+
+  /* BETA pill next to a title */
+  .beta {
+    font-size: .64rem; text-transform: uppercase; letter-spacing: .12em;
+    font-weight: 700; color: var(--accent-2);
+    border: 1px solid var(--accent); border-radius: 999px;
+    padding: 3px 9px; line-height: 1; white-space: nowrap;
+    position: relative; top: -2px;
+  }
+
+  /* BETA note callout */
+  .note {
+    display: flex; gap: 12px; align-items: flex-start;
+    background: var(--accent-soft);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 12px; padding: 13px 16px; margin: 0 0 16px;
+    font-size: .94rem; color: var(--muted);
+  }
+  .note b { color: var(--ink); font-weight: 700; letter-spacing: .01em; }
+  .note a { color: var(--accent-2); text-decoration: none; border-bottom: 1px solid var(--border); }
+  .note a:hover { border-color: var(--accent); }
+
+  /* variant rows */
+  .variants { display: flex; flex-direction: column; gap: 8px; margin: 0 0 14px; }
+  .variants .v { display: flex; gap: 12px; align-items: baseline; }
+  .variants .k {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-weight: 650; font-size: .82rem; color: var(--accent-2);
+    background: var(--accent-soft); border: 1px solid var(--border);
+    border-radius: 7px; padding: 2px 9px; white-space: nowrap; min-width: 84px; text-align: center;
+  }
+  .variants .d { color: var(--ink); }
+  .variants .new { color: var(--accent); font-weight: 600; }
+
+  footer {
+    margin: 44px 0 60px; padding-top: 22px; border-top: 1px solid var(--border);
+    color: var(--faint); font-size: .84rem; display: flex; flex-wrap: wrap;
+    gap: 6px 16px; justify-content: space-between; align-items: center;
+  }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+
+  @media (max-width: 540px) {
+    .hero { padding: 44px 0 24px; }
+    .card { padding: 20px 18px; border-radius: 16px; }
+    .group-label .sub { display: none; }
+  }
+</style>
+</head>
+<body>
+  <header class="bar">
+    <div class="bar-in">
+      <span class="brand"><span class="dot" aria-hidden="true"></span>BETTERMEETINGROOMS</span>
+      <span class="bar-right">
+        <span class="ver-chip">Release 2.0</span>
+        <button class="toggle" id="themeToggle" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+      </span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <p class="eyebrow">Release Notes</p>
+      <h1>Release 2.0<span class="mo">August 2026</span></h1>
+      <p class="lede">The iOS app has been rebuilt and adapted to Apple's <strong>Liquid Glass</strong> design language, and the <strong>MOS score</strong> now includes the room's <strong>background noise</strong>.</p>
+      <div class="meta">
+        <span class="tag"><b>10</b> updates</span>
+        <span class="tag">BMR Mobile · Web · Acoustics</span>
+        <span class="tag">iOS 26</span>
+      </div>
+    </div>
+
+    <!-- ============ BMR MOBILE ============ -->
+    <section class="group">
+      <div class="group-label">
+        <h2>BMR Mobile</h2>
+        <span class="sub">iPhone / iPad</span>
+        <span class="rule" aria-hidden="true"></span>
+      </div>
+      <div class="stack">
+
+        <article class="card">
+          <h3>Full Liquid Glass redesign <span class="beta" style="border:0;color:var(--faint);letter-spacing:.1em;padding:0;">iOS 26</span></h3>
+          <p>The entire app has been rebuilt on the <strong>iOS 26 SDK</strong> and now adopts Apple's <strong>Liquid Glass</strong> design language across every screen.</p>
+          <ul class="feat">
+            <li>All screens and flows — navigation bars, tab bars, sheets, alerts, buttons, and controls — adopt the modern Liquid Glass appearance.</li>
+            <li>The app feels native and consistent with the rest of iOS 26.</li>
+            <li>BETTERMEETINGROOMS brand colors, logo, and design language are preserved within the new look.</li>
+            <li>Full support for <strong>light and dark mode</strong>, plus the iOS accessibility settings <strong>Reduce Transparency</strong> and <strong>Reduce Motion</strong>.</li>
+            <li>A visual update only — all existing functionality works exactly as before.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Home screen adapts to your role and access</h3>
+          <p>The home screen now automatically adapts to your role and the organisations, locations, and rooms you belong to:</p>
+          <ul class="feat">
+            <li><strong>Org Admins</strong> see the full homepage for their organisation(s).</li>
+            <li><strong>Location Admins</strong> see only the locations they manage, without organisation-wide overviews.</li>
+            <li><strong>Room Managers</strong> get a focused home screen with the rooms they have access to.</li>
+            <li><strong>New users</strong> without any memberships are guided straight into the setup wizard.</li>
+            <li>No variant ever exposes organisations, locations, or rooms outside your access.</li>
+          </ul>
+          <p>This ensures every user sees exactly what is relevant to them — nothing more, nothing less.</p>
+        </article>
+
+        <article class="card">
+          <h3>AR Design rebuilt around a new user flow <span class="beta">Beta</span></h3>
+          <p>AR Design has been reworked from the ground up to minimize interruptions and let you focus on designing.</p>
+          <div class="note"><span><b>Beta</b> — AR Design is currently in beta. To get access, contact the BMR team at <a href="mailto:support@bettermeetingrooms.com">support@bettermeetingrooms.com</a>.</span></div>
+          <ul class="feat">
+            <li>Starting a session <strong>automatically creates a design</strong> — no naming prompt required.</li>
+            <li>Placing equipment <strong>auto-saves the design</strong>; you are never asked to save mid-flow.</li>
+            <li>A new <strong>design drawer</strong> manages the current design, screenshots, and additional designs.</li>
+            <li><strong>Screen content</strong> for supported devices can be updated directly from the drawer, with changes reflected immediately in the AR scene.</li>
+            <li>A single design <strong>uploads directly on exit</strong> — the review step only appears when you have created multiple designs.</li>
+          </ul>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============ WEB PLATFORM ============ -->
+    <section class="group">
+      <div class="group-label">
+        <h2>Web Platform</h2>
+        <span class="sub">BMR Studio</span>
+        <span class="rule" aria-hidden="true"></span>
+      </div>
+      <div class="stack">
+
+        <article class="card">
+          <h3>Cabling infrastructure &amp; auto-generated cabling documentation <span class="beta">Beta</span></h3>
+          <p>Plan the full cabling infrastructure of a room in <strong>BMR Studio</strong> and generate professional cabling documentation from it — built for installers and AV/IT teams.</p>
+          <div class="note"><span><b>Beta</b> — Cabling and Cabling Docs are in beta, but available to all users.</span></div>
+          <p class="sub-h">Placement in Studio (Cables mode)</p>
+          <ul class="feat">
+            <li>Place <strong>floorboxes, ceiling boxes, and conduits</strong> alongside existing devices and outlets.</li>
+            <li>Boxes snap to their correct surface; outlets can be mounted in boxes and conduits terminate at boxes/outlets.</li>
+            <li>Every outlet, box, and conduit gets an <strong>auto-numbered label</strong> (e.g. <code>D-04</code>, <code>P-02</code>, <code>FB-1</code>, <code>CB-3</code>), with per-port labels for multi-port outlets and support for manual overrides.</li>
+          </ul>
+          <p style="margin-top:14px;">Power outlets can now also be placed on <strong>floors and tables</strong> — not just walls — so floor boxes and table-mounted outlets are represented accurately and act as connection points in the cabling workflow.</p>
+          <p class="sub-h">Cabling Docs</p>
+          <p>A new <strong>Cabling Docs</strong> area generates documentation directly from the saved design:</p>
+          <ul class="feat">
+            <li><strong>Placement diagrams</strong> — floor plan, wall elevations, and reflected ceiling plan, annotated with labels.</li>
+            <li><strong>Cable diagram</strong> — a schematic view of what plugs into what, grouped by conduit with fill counts.</li>
+            <li><strong>Patching plan</strong> — a printable patch schedule, pre-created for every ethernet outlet-port.</li>
+          </ul>
+          <p style="margin-top:14px;">All diagrams reuse the labels entered once in Studio, can be viewed in the app, and exported as <strong>PDF</strong>. Built-in consistency checks warn about unlabelled outlets, duplicate labels, missing patch targets, and over-filled conduits.</p>
+        </article>
+
+        <article class="card">
+          <h3>Replace detected objects with generic equipment</h3>
+          <p>Objects detected in the room scan can now be <strong>replaced with generic equipment</strong> — no need to delete and recreate them.</p>
+          <ul class="feat">
+            <li>Detected objects ("boxes") can be swapped for generic equipment using the <strong>same workflow as catalog equipment</strong>.</li>
+            <li>The replacement <strong>inherits the position, orientation, and placement</strong> of the detected object.</li>
+            <li>One consistent replacement experience, whether the item comes from the catalog or the generic equipment library.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Auto-save on mode switch</h3>
+          <p>Switching between modes in BMR Studio no longer interrupts you with a save confirmation.</p>
+          <ul class="feat">
+            <li>Unsaved changes are <strong>saved automatically</strong> when you switch modes.</li>
+            <li>The "Do you want to save?" pop-up is gone — mode switches happen directly.</li>
+            <li>If an auto-save fails (e.g. network error), you are notified and your changes are kept.</li>
+            <li>Manual save remains available and unchanged.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Share a design with read-only access</h3>
+          <p>Share an individual design with anyone using a <strong>read-only link</strong>.</p>
+          <ul class="feat">
+            <li>Share a specific design by link; recipients open it in BMR Studio in <strong>View mode</strong>.</li>
+            <li>They can navigate the 3D design and inspect the inventory list — <strong>without being able to make changes</strong>.</li>
+            <li>Access is limited strictly to the shared design; no broader access to the organization, location, or room is granted.</li>
+            <li>The person who shared the design can <strong>revoke access at any time</strong>.</li>
+          </ul>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============ ACOUSTICS ============ -->
+    <section class="group">
+      <div class="group-label">
+        <h2>Acoustics</h2>
+        <span class="sub">MOS &amp; measurement</span>
+        <span class="rule" aria-hidden="true"></span>
+      </div>
+      <div class="stack">
+
+        <article class="card">
+          <h3>Background noise now included in the MOS score</h3>
+          <p>The room's <strong>background noise</strong> is now factored into the <strong>MOS score</strong> as a penalty, so scores more accurately reflect real-world speech intelligibility.</p>
+          <ul class="feat">
+            <li>Background noise is applied as a <strong>Speech-to-Noise Ratio penalty</strong> in the MOS calculation — a noisier room lowers the score according to the acoustic model.</li>
+            <li>Implemented entirely in the <strong>back-end</strong>: the iOS app and web platform automatically receive the updated MOS values, with existing measurements remaining fully compatible.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>More resilient background-noise measurement</h3>
+          <p>We've improved how the room's <strong>background noise</strong> is calculated during an acoustic measurement, making it more <strong>resilient to transient sounds</strong>.</p>
+          <ul class="feat">
+            <li>The measurement now <strong>filters out short peaks</strong> in the background-noise window — a clap, a cough, or a brief comment during the quiet measurement period is removed rather than inflating the result.</li>
+            <li>The result better reflects the room's true, <strong>steady-state noise floor</strong>.</li>
+            <li>This is about removing <strong>peaks</strong> only. A <strong>consistent</strong> noise lasting the whole measurement — for example someone talking loudly right next to the microphone throughout, or persistent HVAC — cannot be filtered out and will still affect the result.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>MOS variant shown under the score circle</h3>
+          <p>Because the MOS calculation evolves as we add more acoustic factors, the MOS score circle now shows <strong>which variant</strong> a measurement was made with:</p>
+          <div class="variants">
+            <div class="v"><span class="k">RT</span><span class="d">Reverberation Time</span></div>
+            <div class="v"><span class="k">RT-BR</span><span class="d">Reverberation Time + Bass Ratio</span></div>
+            <div class="v"><span class="k">RT-BR-N</span><span class="d">Reverberation Time + Bass Ratio + Background Noise <span class="new">· new in this release</span></span></div>
+          </div>
+          <p>The variant label is displayed <strong>under the score ring</strong>, replacing the "out of 5" indication, and is shown consistently in both the <strong>Library list</strong> and the <strong>acoustic measurement view</strong>.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <footer>
+      <span>BETTERMEETINGROOMS · Release 2.0 · August 2026</span>
+      <a href="mailto:support@bettermeetingrooms.com">support@bettermeetingrooms.com</a>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById("themeToggle");
+      try {
+        var saved = localStorage.getItem("bmr-theme");
+        if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
+      } catch (e) {}
+      function current() {
+        var attr = root.getAttribute("data-theme");
+        if (attr) return attr;
+        return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      btn.addEventListener("click", function () {
+        var next = current() === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        try { localStorage.setItem("bmr-theme", next); } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>

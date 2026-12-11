@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>BMR Discovery Checklist — Prototype</title>
+<style>
+  :root {
+    --bmr-green-dark: #2F6B3E;
+    --bmr-green-mid:  #4A8E5C;
+    --bmr-green-accent: #2F6B3E;
+    --bmr-card-bg:    #E5F1E6;
+    --bmr-card-bg-hover: #D8E9DA;
+    --bmr-text:       #1A1A1A;
+    --bmr-text-muted: #6B6B6B;
+    --bmr-bg:         #FFFFFF;
+    --bmr-divider:    #E5E5E5;
+    --bmr-input-border: #D0D0D0;
+    --bmr-scope-org:  #E8EAF6;
+    --bmr-scope-org-text: #3949AB;
+    --bmr-scope-room: #FFF3E0;
+    --bmr-scope-room-text: #E65100;
+    --radius-card: 14px;
+    --radius-pill: 999px;
+    --font-system: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0; padding: 0;
+    font-family: var(--font-system);
+    color: var(--bmr-text);
+    background: #f0f0f0;
+    height: 100%; overflow: hidden;
+  }
+
+  .device-frame {
+    width: 100%; max-width: 430px; height: 100vh;
+    margin: 0 auto; background: var(--bmr-bg);
+    position: relative; overflow: hidden;
+    display: flex; flex-direction: column;
+    box-shadow: 0 0 30px rgba(0,0,0,0.1);
+  }
+
+  /* iOS status bar */
+  .status-bar {
+    height: 44px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 24px; font-size: 15px; font-weight: 600;
+    background: var(--bmr-green-dark); color: white;
+  }
+  .status-bar .icons { display: flex; gap: 6px; align-items: center; font-size: 13px; }
+
+  /* Header */
+  .app-header {
+    background: var(--bmr-green-dark); color: white;
+    padding: 8px 16px 18px 16px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .app-header .back-btn, .app-header .menu-btn {
+    width: 36px; height: 36px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; color: white; background: transparent; border: none; padding: 0;
+  }
+  .app-header .back-btn:disabled { opacity: 0.35; cursor: default; }
+  .app-header .title {
+    flex: 1; text-align: center; font-size: 17px; font-weight: 600;
+  }
+  .app-header .title .subtitle {
+    display: block; font-size: 12px; font-weight: 400; opacity: 0.85; margin-top: 2px;
+  }
+
+  /* Progress bar */
+  .progress-wrap {
+    background: white; padding: 14px 20px 10px 20px;
+    flex-shrink: 0; border-bottom: 1px solid var(--bmr-divider);
+  }
+  .progress-info {
+    display: flex; justify-content: space-between;
+    font-size: 12px; color: var(--bmr-text-muted); margin-bottom: 6px;
+  }
+  .progress-bar {
+    height: 4px; background: #EEEEEE; border-radius: 2px; overflow: hidden;
+  }
+  .progress-bar > div {
+    height: 100%; background: var(--bmr-green-dark); transition: width 0.3s ease;
+  }
+
+  /* Page content */
+  .page-area {
+    flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    padding: 20px 18px 100px 18px;
+  }
+
+  .section-title {
+    font-size: 22px; font-weight: 700; color: var(--bmr-green-dark);
+    margin: 0 0 4px 0; line-height: 1.25;
+  }
+  .section-helper {
+    font-size: 13px; color: var(--bmr-text-muted);
+    margin: 0 0 18px 0; line-height: 1.4;
+  }
+
+  /* Scope badge */
+  .scope-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 11px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.4px; padding: 3px 10px; border-radius: var(--radius-pill);
+    margin-bottom: 12px;
+  }
+  .scope-badge.org {
+    background: var(--bmr-scope-org); color: var(--bmr-scope-org-text);
+  }
+  .scope-badge.room {
+    background: var(--bmr-scope-room); color: var(--bmr-scope-room-text);
+  }
+  .scope-hint {
+    font-size: 11px; color: var(--bmr-text-muted); margin-bottom: 14px;
+    font-style: italic;
+  }
+
+  /* Choice cards */
+  .choice-list {
+    display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px;
+  }
+  .choice {
+    background: var(--bmr-card-bg); border-radius: var(--radius-card);
+    padding: 16px 18px; display: flex; align-items: center; gap: 14px;
+    cursor: pointer; user-select: none;
+    transition: background 0.15s ease, transform 0.1s ease;
+    border: 2px solid transparent;
+  }
+  .choice:active { transform: scale(0.985); }
+  .choice .label { flex: 1; font-size: 16px; font-weight: 500; color: var(--bmr-green-dark); }
+  .choice .checkbox {
+    width: 24px; height: 24px; border-radius: 6px;
+    border: 2px solid var(--bmr-green-dark); background: white; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.15s ease;
+  }
+  .choice .checkbox svg { opacity: 0; transition: opacity 0.15s ease; }
+  .choice.selected { background: #C9E2CD; border-color: var(--bmr-green-dark); }
+  .choice.selected .checkbox { background: var(--bmr-green-dark); }
+  .choice.selected .checkbox svg { opacity: 1; }
+  .choice.selected .label { font-weight: 600; }
+  .choice.inherited { border-color: var(--bmr-scope-org-text); border-style: dashed; }
+  .choice.inherited .inherited-tag {
+    font-size: 10px; color: var(--bmr-scope-org-text);
+    background: var(--bmr-scope-org); padding: 2px 6px; border-radius: 4px;
+    margin-left: 4px; font-weight: 600;
+  }
+
+  /* Other input */
+  .other-input { margin-top: -4px; margin-bottom: 14px; padding: 0 4px; }
+  .other-input input {
+    width: 100%; padding: 12px 14px;
+    border: 1px solid var(--bmr-input-border); border-radius: 10px;
+    font-size: 15px; font-family: var(--font-system);
+    color: var(--bmr-text); background: white; outline: none;
+  }
+  .other-input input:focus { border-color: var(--bmr-green-dark); }
+  .other-input.hidden { display: none; }
+
+  /* Field input */
+  .field-input { margin-bottom: 16px; }
+  .field-input label {
+    display: block; font-size: 13px; color: var(--bmr-text-muted); margin-bottom: 6px;
+  }
+  .field-input input, .field-input textarea {
+    width: 100%; padding: 12px 14px;
+    border: 1px solid var(--bmr-input-border); border-radius: 10px;
+    font-size: 15px; font-family: var(--font-system);
+    color: var(--bmr-text); background: white; outline: none; resize: vertical;
+  }
+  .field-input input:focus, .field-input textarea:focus { border-color: var(--bmr-green-dark); }
+
+  /* Notes section */
+  .notes-section { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--bmr-divider); }
+  .notes-header {
+    display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;
+  }
+  .notes-header h4 {
+    margin: 0; font-size: 13px; font-weight: 600; color: var(--bmr-text-muted);
+    text-transform: uppercase; letter-spacing: 0.4px;
+  }
+  .voice-btn {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--bmr-card-bg); border: none;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; color: var(--bmr-green-dark);
+    transition: background 0.15s ease, transform 0.1s ease;
+  }
+  .voice-btn:active { transform: scale(0.92); }
+  .voice-btn.has-recording { background: var(--bmr-green-dark); color: white; }
+  .voice-btn.recording {
+    background: #D32F2F; color: white;
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(211, 47, 47, 0.5); }
+    50% { box-shadow: 0 0 0 10px rgba(211, 47, 47, 0); }
+  }
+  .notes-section textarea {
+    width: 100%; min-height: 80px; padding: 12px 14px;
+    border: 1px solid var(--bmr-input-border); border-radius: 10px;
+    font-size: 15px; font-family: var(--font-system);
+    color: var(--bmr-text); background: white; outline: none; resize: vertical;
+  }
+  .notes-section textarea:focus { border-color: var(--bmr-green-dark); }
+  .voice-status {
+    font-size: 12px; color: var(--bmr-text-muted); margin-top: 6px; display: none;
+  }
+  .voice-status.visible { display: block; }
+  .voice-status.recording-active { color: #D32F2F; font-weight: 600; }
+
+  /* Bottom nav */
+  .bottom-nav {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 14px 18px 26px 18px;
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-top: 1px solid var(--bmr-divider);
+    display: flex; gap: 10px;
+  }
+  .nav-btn {
+    flex: 1; padding: 14px 18px; border-radius: var(--radius-pill);
+    font-size: 16px; font-weight: 600; font-family: var(--font-system);
+    border: none; cursor: pointer;
+    transition: opacity 0.15s ease, transform 0.1s ease;
+  }
+  .nav-btn:active { transform: scale(0.98); }
+  .nav-btn.secondary { background: var(--bmr-card-bg); color: var(--bmr-green-dark); flex: 0 0 110px; }
+  .nav-btn.primary { background: var(--bmr-green-dark); color: white; }
+  .nav-btn:disabled { opacity: 0.4; cursor: default; }
+
+  /* Group tags */
+  .group-tag {
+    display: inline-block; background: var(--bmr-card-bg); color: var(--bmr-green-dark);
+    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px;
+    padding: 4px 10px; border-radius: var(--radius-pill); margin-bottom: 8px;
+  }
+
+  /* Page transition */
+  .page { animation: slideIn 0.25s ease; }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(8px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  /* Summary */
+  .summary-card {
+    background: var(--bmr-card-bg); border-radius: var(--radius-card);
+    padding: 16px; margin-bottom: 12px;
+  }
+  .summary-card h3 { margin: 0 0 8px 0; font-size: 15px; color: var(--bmr-green-dark); }
+  .summary-card .item {
+    font-size: 14px; color: var(--bmr-text); margin: 3px 0;
+    padding-left: 16px; position: relative;
+  }
+  .summary-card .item::before {
+    content: "\2713"; position: absolute; left: 0; color: var(--bmr-green-dark); font-weight: 700;
+  }
+  .summary-card .empty { font-size: 13px; color: var(--bmr-text-muted); font-style: italic; }
+  .summary-card .note {
+    font-size: 13px; color: var(--bmr-text-muted); margin-top: 6px;
+    padding: 6px 10px; background: white; border-radius: 8px;
+  }
+  .summary-card .voice-tag {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 12px; color: var(--bmr-green-dark); margin-top: 6px;
+  }
+  .summary-card .scope-tag {
+    font-size: 10px; font-weight: 600; padding: 2px 6px; border-radius: 4px;
+    margin-left: 6px;
+  }
+  .summary-card .scope-tag.org {
+    background: var(--bmr-scope-org); color: var(--bmr-scope-org-text);
+  }
+  .summary-card .scope-tag.room {
+    background: var(--bmr-scope-room); color: var(--bmr-scope-room-text);
+  }
+
+  /* Save confirmation overlay */
+  .save-overlay {
+    position: absolute; inset: 0; background: rgba(255,255,255,0.95);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    z-index: 100; animation: fadeIn 0.3s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .save-overlay .check-circle {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: var(--bmr-green-dark); display: flex;
+    align-items: center; justify-content: center; margin-bottom: 20px;
+  }
+  .save-overlay h2 { color: var(--bmr-green-dark); font-size: 20px; margin: 0 0 8px; }
+  .save-overlay p { color: var(--bmr-text-muted); font-size: 14px; margin: 0 0 24px; text-align: center; padding: 0 40px; }
+  .save-overlay button {
+    padding: 14px 40px; border-radius: var(--radius-pill);
+    background: var(--bmr-green-dark); color: white;
+    font-size: 16px; font-weight: 600; border: none; cursor: pointer;
+    font-family: var(--font-system);
+  }
+</style>
+</head>
+<body>
+
+<div class="device-frame" id="deviceFrame">
+
+  <!-- iOS status bar -->
+  <div class="status-bar">
+    <span>14:09</span>
+    <span class="icons">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="white"><rect x="0" y="8" width="3" height="4" rx="0.5"/><rect x="5" y="6" width="3" height="6" rx="0.5"/><rect x="10" y="3" width="3" height="9" rx="0.5"/><rect x="15" y="0" width="3" height="12" rx="0.5"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="white"><path d="M8 2.5C5.5 2.5 3.2 3.4 1.5 5L0 3.5C2.1 1.5 4.9 0.3 8 0.3C11.1 0.3 13.9 1.5 16 3.5L14.5 5C12.8 3.4 10.5 2.5 8 2.5Z"/><path d="M8 5.5C6.3 5.5 4.7 6.1 3.5 7.2L5 8.7C5.8 8 6.9 7.5 8 7.5C9.1 7.5 10.2 8 11 8.7L12.5 7.2C11.3 6.1 9.7 5.5 8 5.5Z"/><circle cx="8" cy="10.5" r="1.5"/></svg>
+      <svg width="26" height="12" viewBox="0 0 26 12" fill="none" stroke="white" stroke-width="1"><rect x="0.5" y="1" width="22" height="10" rx="2"/><rect x="2" y="2.5" width="17" height="7" rx="1" fill="white"/><rect x="23.5" y="4" width="1.5" height="4" rx="0.5" fill="white"/></svg>
+    </span>
+  </div>
+
+  <!-- Header -->
+  <div class="app-header">
+    <button class="back-btn" id="headerBack" aria-label="Back">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    </button>
+    <div class="title">
+      Site Survey
+      <span class="subtitle" id="chapterSubtitle">Chapter 1 of 5</span>
+    </div>
+    <button class="menu-btn" aria-label="Menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg>
+    </button>
+  </div>
+
+  <!-- Progress -->
+  <div class="progress-wrap">
+    <div class="progress-info">
+      <span id="progressLabel">Page 1 of 13</span>
+      <span id="progressPercent">8%</span>
+    </div>
+    <div class="progress-bar"><div id="progressFill" style="width: 8%;"></div></div>
+  </div>
+
+  <!-- Page content -->
+  <div class="page-area" id="pageArea"></div>
+
+  <!-- Bottom nav -->
+  <div class="bottom-nav">
+    <button class="nav-btn secondary" id="prevBtn">Back</button>
+    <button class="nav-btn primary" id="nextBtn">Next</button>
+  </div>
+
+</div>
+
+<script>
+/* ================================================================
+   BMR Discovery Checklist — Prototype
+   ================================================================
+
+   BACKEND INTEGRATION NOTES
+   -------------------------
+   In production, this checklist will integrate with the BMR backend:
+
+   // POST /api/rooms/{roomId}/site-survey
+   // Save the complete site survey to Room Data
+   // Payload: { answers: [...], completedAt: ISO8601, completedBy: userId }
+
+   // GET /api/rooms/{roomId}/site-survey
+   // Load existing survey for editing / review
+
+   // GET /api/organisations/{orgId}/site-survey-defaults
+   // Load org-level defaults for fields marked scope: "org"
+   // These are pre-filled when starting a new survey for any room
+   // in that organisation. User can override per room.
+
+   // PUT /api/organisations/{orgId}/site-survey-defaults
+   // Admin endpoint to update org-level defaults
+
+   // POST /api/rooms/{roomId}/site-survey/voice-notes/{pageIndex}
+   // Upload voice note recording as audio blob
+   // Returns: { voiceNoteId, duration, transcription? }
+
+   // DELETE /api/rooms/{roomId}/site-survey/voice-notes/{voiceNoteId}
+   // Delete a voice note
+
+   // GET /api/organisations/{orgId}/site-survey-template
+   // Load customised question set for this organisation
+   // Admins can enable/disable questions from the master list
+
+   DATA MODEL
+   ----------
+   Each survey is stored as part of Room Data alongside scans,
+   markers, and acoustic measurements. The schema:
+
+   SiteSurvey {
+     id: string
+     roomId: string
+     organisationId: string
+     answers: SurveyAnswer[]      // one per page
+     completedAt: ISO8601 | null
+     completedBy: string           // userId
+     version: number               // for conflict resolution
+     voiceNotes: VoiceNote[]
+   }
+
+   SurveyAnswer {
+     pageId: string                // e.g. "room-use-cases"
+     selected: string[]
+     otherText: string | null
+     extras: Record<string, string>
+     notes: string | null
+     scope: "room" | "org"         // where this answer applies
+     inheritedFromOrg: boolean     // true if pre-filled from org defaults
+   }
+
+   INHERITANCE MODEL
+   -----------------
+   Fields with scope "org" (collaboration ecosystem, driver policy,
+   mail/calendar, network infra, client devices) are pre-filled from
+   organisation-level defaults when starting a new survey.
+
+   If the user modifies an inherited value, it becomes a room-level
+   override. The original org default is preserved — the room just
+   has its own value.
+
+   Org admins can update defaults via the admin panel. Existing
+   room-level overrides are not affected by org-level changes.
+
+   ================================================================ */
+
+/* ================================================================
+   Page configuration
+   ================================================================ */
+const PAGES = [
+  // CHAPTER 1: Room use cases
+  {
+    chapter: 1, chapterTitle: "Room use cases",
+    id: "room-use-cases",
+    scope: "room",
+    title: "Room use cases",
+    helper: "Identify primary and secondary use cases. Select all that apply.",
+    type: "multi",
+    options: [
+      "Video conferencing",
+      "Presentations",
+      "Group sessions",
+      "Workshops",
+      "Training / education",
+      "Town hall / streaming"
+    ],
+    extraFields: [
+      { id: "participants", label: "In-room participant count" }
+    ]
+  },
+
+  // CHAPTER 2: Ecosystem & interoperability
+  {
+    chapter: 2, chapterTitle: "Ecosystem & interoperability",
+    id: "collaboration-ecosystem",
+    scope: "org",
+    title: "Collaboration ecosystem",
+    helper: "Which platforms does the customer use internally?",
+    type: "multi",
+    options: [
+      "Cisco Webex",
+      "Microsoft Teams",
+      "Zoom",
+      "Google Meet",
+      "Other"
+    ],
+    hasOther: true
+  },
+  {
+    chapter: 2, chapterTitle: "Ecosystem & interoperability",
+    id: "required-interoperability",
+    scope: "org",
+    title: "Required interoperability",
+    helper: "Platforms required for partner / customer communication.",
+    type: "multi",
+    options: [
+      "Cisco Webex",
+      "Microsoft Teams",
+      "Zoom",
+      "Google Meet",
+      "Other"
+    ],
+    hasOther: true
+  },
+
+  // CHAPTER 3: Services
+  {
+    chapter: 3, chapterTitle: "Services",
+    id: "services",
+    scope: "room",
+    title: "Services",
+    helper: "Mark which services are required in the room.",
+    type: "multi",
+    options: [
+      "Content sharing",
+      "BYOD / BYOM",
+      "Room control \u2013 lighting",
+      "Room control \u2013 shading / blinds",
+      "Room control \u2013 climate / HVAC",
+      "Whiteboard \u2013 analog / native",
+      "Recording / streaming",
+      "Digital signage"
+    ]
+  },
+
+  // CHAPTER 4: Client connectivity
+  {
+    chapter: 4, chapterTitle: "Client connectivity",
+    id: "connection-types",
+    scope: "room",
+    title: "Connection types & Wireless",
+    helper: "Which connection methods are required for client devices?",
+    type: "multi",
+    groups: [
+      {
+        label: "Wired",
+        options: ["HDMI", "USB-C"]
+      },
+      {
+        label: "Wireless platforms",
+        options: [
+          "Wireless (any)",
+          "Cisco Webex Share",
+          "Microsoft Teams casting",
+          "Google Cast",
+          "Apple AirPlay",
+          "Miracast",
+          "Barco ClickShare",
+          "Wolfvision",
+          "Other"
+        ]
+      },
+      {
+        label: "Guest access",
+        options: ["Guest access required (external participants from their own devices)"]
+      }
+    ],
+    hasOther: true
+  },
+  {
+    chapter: 4, chapterTitle: "Client connectivity",
+    id: "client-devices",
+    scope: "org",
+    title: "Client device types",
+    helper: "Which operating systems will users connect from?",
+    type: "multi",
+    options: [
+      "Windows",
+      "macOS",
+      "ChromeOS / Chromebook",
+      "Other"
+    ],
+    hasOther: true
+  },
+  {
+    chapter: 4, chapterTitle: "Client connectivity",
+    id: "driver-policy",
+    scope: "org",
+    title: "Driver policy",
+    helper: "Can drivers (e.g. DisplayLink) be installed on client devices?",
+    type: "multi",
+    options: [
+      "Driverless connection only",
+      "Driver installation allowed (e.g. DisplayLink)"
+    ]
+  },
+
+  // CHAPTER 5: Room & infrastructure
+  {
+    chapter: 5, chapterTitle: "Room & infrastructure",
+    id: "display-config",
+    scope: "room",
+    title: "Display configuration",
+    helper: "How many displays are required?",
+    type: "multi",
+    options: [
+      "Single display",
+      "Dual display",
+      "Other (e.g. repeater display)"
+    ]
+  },
+  {
+    chapter: 5, chapterTitle: "Room & infrastructure",
+    id: "divisible-rooms",
+    scope: "room",
+    title: "Divisible rooms",
+    helper: "Is the room divisible by a movable wall?",
+    type: "multi",
+    options: [
+      "Room is divisible (movable wall present)",
+      "Room is fixed (non-divisible)"
+    ],
+    extraFields: [
+      { id: "configurations", label: "If divisible: how many rooms / configurations / layouts" }
+    ]
+  },
+  {
+    chapter: 5, chapterTitle: "Room & infrastructure",
+    id: "table-config",
+    scope: "room",
+    title: "Table configuration",
+    helper: "What is the table layout?",
+    type: "multi",
+    options: [
+      "Fixed-layout tables",
+      "Movable / reconfigurable tables"
+    ]
+  },
+  {
+    chapter: 5, chapterTitle: "Room & infrastructure",
+    id: "mail-calendar",
+    scope: "org",
+    title: "Mail / Calendar service",
+    helper: "Required for calendar integration and room availability display.",
+    type: "multi",
+    options: [
+      "Microsoft 365 / Exchange",
+      "Google Workspace",
+      "Other"
+    ],
+    hasOther: true
+  },
+  {
+    chapter: 5, chapterTitle: "Room & infrastructure",
+    id: "network-infra",
+    scope: "org",
+    title: "Network infrastructure",
+    helper: "Who provides the network infrastructure (switches, VLANs, PoE)?",
+    type: "multi",
+    options: [
+      "Customer IT provides infrastructure",
+      "BetterMeetingRooms provides infrastructure",
+      "Shared / mixed responsibility"
+    ]
+  },
+  {
+    chapter: 5, chapterTitle: "Room & infrastructure",
+    id: "existing-equipment",
+    scope: "room",
+    title: "Existing equipment to retain",
+    helper: "List items the customer wants to keep (in case of refurbishment).",
+    type: "freetext-only"
+  }
+];
+
+const TOTAL_PAGES = PAGES.length;
+const TOTAL_CHAPTERS = 5;
+
+/* ================================================================
+   Simulated org-level defaults
+   In production these would come from:
+   GET /api/organisations/{orgId}/site-survey-defaults
+   ================================================================ */
+const ORG_DEFAULTS = {
+  "collaboration-ecosystem": { selected: ["Microsoft Teams"], otherText: "" },
+  "required-interoperability": { selected: [], otherText: "" },
+  "client-devices": { selected: ["Windows", "macOS"], otherText: "" },
+  "driver-policy": { selected: ["Driverless connection only"], otherText: "" },
+  "mail-calendar": { selected: ["Microsoft 365 / Exchange"], otherText: "" },
+  "network-infra": { selected: ["Customer IT provides infrastructure"], otherText: "" }
+};
+
+/* ================================================================
+   State management with localStorage persistence
+   ================================================================ */
+const STORAGE_KEY = "bmr_site_survey_prototype";
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      // Restore Sets from arrays
+      Object.keys(parsed.answers || {}).forEach(k => {
+        if (parsed.answers[k].selected) {
+          parsed.answers[k].selected = new Set(parsed.answers[k].selected);
+        }
+      });
+      return parsed;
+    }
+  } catch (e) { /* ignore */ }
+  return { currentPage: 0, answers: {} };
+}
+
+function saveState() {
+  // Serialise Sets to arrays for JSON
+  const serialisable = {
+    currentPage: state.currentPage,
+    answers: {}
+  };
+  Object.keys(state.answers).forEach(k => {
+    const a = state.answers[k];
+    serialisable.answers[k] = {
+      ...a,
+      selected: Array.from(a.selected || [])
+    };
+  });
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(serialisable));
+
+  /* BACKEND: In production, auto-save draft on each change:
+     PUT /api/rooms/{roomId}/site-survey/draft
+     Payload: serialisable
+  */
+}
+
+const state = loadState();
+
+function ensureAnswer(idx) {
+  if (!state.answers[idx]) {
+    const page = PAGES[idx];
+    const orgDefault = ORG_DEFAULTS[page.id];
+    state.answers[idx] = {
+      selected: new Set(orgDefault ? orgDefault.selected : []),
+      otherText: orgDefault ? (orgDefault.otherText || "") : "",
+      extras: {},
+      notes: "",
+      hasVoice: false,
+      inheritedFromOrg: !!orgDefault && orgDefault.selected.length > 0
+    };
+  }
+  return state.answers[idx];
+}
+
+/* ================================================================
+   Rendering
+   ================================================================ */
+function svgCheck() {
+  return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+}
+function svgMic() {
+  return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>';
+}
+
+function render() {
+  const page = PAGES[state.currentPage];
+  const ans = ensureAnswer(state.currentPage);
+  const area = document.getElementById('pageArea');
+
+  // Header
+  document.getElementById('chapterSubtitle').textContent =
+    `Ch. ${page.chapter} of ${TOTAL_CHAPTERS} \u2014 ${page.chapterTitle}`;
+
+  // Progress
+  const pageNum = state.currentPage + 1;
+  const pct = Math.round((pageNum / TOTAL_PAGES) * 100);
+  document.getElementById('progressLabel').textContent = `Page ${pageNum} of ${TOTAL_PAGES}`;
+  document.getElementById('progressPercent').textContent = pct + '%';
+  document.getElementById('progressFill').style.width = pct + '%';
+
+  // Nav buttons
+  document.getElementById('prevBtn').disabled = state.currentPage === 0;
+  document.getElementById('headerBack').disabled = state.currentPage === 0;
+  document.getElementById('nextBtn').textContent =
+    state.currentPage === TOTAL_PAGES - 1 ? 'Review' : 'Next';
+
+  // Build HTML
+  let html = '<div class="page">';
+  html += `<h2 class="section-title">${page.title}</h2>`;
+  if (page.helper) html += `<p class="section-helper">${page.helper}</p>`;
+
+  // Scope badge
+  if (page.scope === 'org') {
+    html += '<div class="scope-badge org">Organisation-level</div>';
+    if (ans.inheritedFromOrg) {
+      html += '<div class="scope-hint">Pre-filled from organisation defaults. Edit to override for this room.</div>';
+    }
+  } else {
+    html += '<div class="scope-badge room">Room-level</div>';
+  }
+
+  // Grouped or plain checkboxes
+  if (page.type === 'multi' && page.groups) {
+    page.groups.forEach(g => {
+      html += `<div class="group-tag">${g.label}</div>`;
+      html += '<div class="choice-list">';
+      g.options.forEach(opt => {
+        const sel = ans.selected.has(opt) ? 'selected' : '';
+        html += `
+          <div class="choice ${sel}" data-option="${esc(opt)}">
+            <span class="label">${opt}</span>
+            <span class="checkbox">${svgCheck()}</span>
+          </div>`;
+      });
+      html += '</div>';
+    });
+  } else if (page.type === 'multi') {
+    html += '<div class="choice-list">';
+    page.options.forEach(opt => {
+      const sel = ans.selected.has(opt) ? 'selected' : '';
+      const inherited = ans.inheritedFromOrg && ans.selected.has(opt) ? 'inherited' : '';
+      const inheritedTag = inherited ? '<span class="inherited-tag">ORG DEFAULT</span>' : '';
+      html += `
+        <div class="choice ${sel} ${inherited}" data-option="${esc(opt)}">
+          <span class="label">${opt}${inheritedTag}</span>
+          <span class="checkbox">${svgCheck()}</span>
+        </div>`;
+    });
+    html += '</div>';
+  }
+
+  // "Other" text input
+  if (page.hasOther) {
+    const showOther = ans.selected.has("Other");
+    html += `
+      <div class="other-input ${showOther ? '' : 'hidden'}" id="otherWrap">
+        <input type="text" id="otherInput" placeholder="Please specify..." value="${esc(ans.otherText)}">
+      </div>`;
+  }
+
+  // Extra fields
+  if (page.extraFields) {
+    page.extraFields.forEach(f => {
+      html += `
+        <div class="field-input">
+          <label for="extra_${f.id}">${f.label}</label>
+          <input type="text" id="extra_${f.id}" data-extra="${f.id}" value="${esc(ans.extras[f.id] || '')}">
+        </div>`;
+    });
+  }
+
+  // Free-text-only page
+  if (page.type === 'freetext-only') {
+    html += `
+      <div class="field-input">
+        <textarea id="freetextOnly" rows="6" placeholder="Describe items to retain...">${escHTML(ans.notes)}</textarea>
+      </div>`;
+  } else {
+    // Notes section
+    const voiceClass = ans.hasVoice ? 'has-recording' : '';
+    html += `
+      <div class="notes-section">
+        <div class="notes-header">
+          <h4>Additional notes</h4>
+          <button class="voice-btn ${voiceClass}" id="voiceBtn" aria-label="Voice note">${svgMic()}</button>
+        </div>
+        <textarea id="notesInput" placeholder="Optional notes...">${escHTML(ans.notes)}</textarea>
+        <div class="voice-status ${ans.hasVoice ? 'visible' : ''}" id="voiceStatus">
+          ${ans.hasVoice ? '\uD83C\uDF99 Voice note attached (0:12)' : ''}
+        </div>
+      </div>`;
+  }
+
+  html += '</div>';
+  area.innerHTML = html;
+  area.scrollTop = 0;
+
+  attachHandlers();
+  saveState();
+}
+
+function attachHandlers() {
+  const ans = ensureAnswer(state.currentPage);
+  const page = PAGES[state.currentPage];
+
+  // Choice cards
+  document.querySelectorAll('.choice').forEach(el => {
+    el.addEventListener('click', () => {
+      const opt = el.getAttribute('data-option');
+      if (ans.selected.has(opt)) {
+        ans.selected.delete(opt);
+      } else {
+        ans.selected.add(opt);
+      }
+      // Mark as user-modified if it was inherited
+      if (ans.inheritedFromOrg) {
+        ans.inheritedFromOrg = false;
+        /* BACKEND: Mark this answer as a room-level override
+           POST /api/rooms/{roomId}/site-survey/answers/{pageId}/override
+        */
+      }
+      render();
+    });
+  });
+
+  // "Other" text
+  const otherInput = document.getElementById('otherInput');
+  if (otherInput) {
+    otherInput.addEventListener('input', e => {
+      ans.otherText = e.target.value;
+      saveState();
+    });
+  }
+
+  // Extra fields
+  document.querySelectorAll('[data-extra]').forEach(el => {
+    el.addEventListener('input', e => {
+      ans.extras[e.target.getAttribute('data-extra')] = e.target.value;
+      saveState();
+    });
+  });
+
+  // Notes
+  const notes = document.getElementById('notesInput') || document.getElementById('freetextOnly');
+  if (notes) {
+    notes.addEventListener('input', e => { ans.notes = e.target.value; saveState(); });
+  }
+
+  // Voice button (mocked)
+  const voiceBtn = document.getElementById('voiceBtn');
+  const voiceStatus = document.getElementById('voiceStatus');
+  if (voiceBtn) {
+    let recordingTimer = null;
+    voiceBtn.addEventListener('click', () => {
+      if (voiceBtn.classList.contains('recording')) {
+        voiceBtn.classList.remove('recording');
+        voiceBtn.classList.add('has-recording');
+        ans.hasVoice = true;
+        voiceStatus.classList.remove('recording-active');
+        voiceStatus.classList.add('visible');
+        voiceStatus.innerHTML = '\uD83C\uDF99 Voice note attached (0:12)';
+        if (recordingTimer) clearInterval(recordingTimer);
+        saveState();
+        /* BACKEND: Upload voice recording
+           POST /api/rooms/{roomId}/site-survey/voice-notes/{pageIndex}
+           Content-Type: audio/webm
+           Body: audioBlob
+        */
+      } else if (voiceBtn.classList.contains('has-recording')) {
+        if (confirm('Delete voice note?')) {
+          voiceBtn.classList.remove('has-recording');
+          ans.hasVoice = false;
+          voiceStatus.classList.remove('visible');
+          voiceStatus.innerHTML = '';
+          saveState();
+          /* BACKEND: Delete voice note
+             DELETE /api/rooms/{roomId}/site-survey/voice-notes/{voiceNoteId}
+          */
+        }
+      } else {
+        voiceBtn.classList.add('recording');
+        voiceStatus.classList.add('visible', 'recording-active');
+        let secs = 0;
+        const tick = () => { secs++; voiceStatus.innerHTML = `\u25CF Recording... ${fmtSecs(secs)} (tap mic to stop)`; };
+        tick();
+        recordingTimer = setInterval(tick, 1000);
+        /* BACKEND: Start audio capture via MediaRecorder API
+           const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+           const recorder = new MediaRecorder(stream, { mimeType: 'audio/webm' });
+           recorder.start();
+        */
+      }
+    });
+  }
+}
+
+function fmtSecs(s) {
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+}
+function escHTML(s) {
+  return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function esc(s) { return escHTML(s); }
+
+/* ================================================================
+   Navigation
+   ================================================================ */
+document.getElementById('prevBtn').addEventListener('click', () => {
+  if (state.currentPage > 0) { state.currentPage--; render(); }
+});
+document.getElementById('headerBack').addEventListener('click', () => {
+  if (state.currentPage > 0) { state.currentPage--; render(); }
+});
+document.getElementById('nextBtn').addEventListener('click', () => {
+  if (state.currentPage < TOTAL_PAGES - 1) {
+    state.currentPage++;
+    render();
+  } else {
+    showSummary();
+  }
+});
+
+// Swipe navigation
+let touchStartX = null;
+document.getElementById('pageArea').addEventListener('touchstart', e => {
+  touchStartX = e.touches[0].clientX;
+});
+document.getElementById('pageArea').addEventListener('touchend', e => {
+  if (touchStartX === null) return;
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  if (Math.abs(dx) > 80) {
+    if (dx < 0 && state.currentPage < TOTAL_PAGES - 1) { state.currentPage++; render(); }
+    else if (dx > 0 && state.currentPage > 0) { state.currentPage--; render(); }
+  }
+  touchStartX = null;
+});
+
+/* ================================================================
+   Summary / Review screen
+   ================================================================ */
+function showSummary() {
+  const area = document.getElementById('pageArea');
+  document.getElementById('chapterSubtitle').textContent = 'Review';
+  document.getElementById('progressLabel').textContent = `All ${TOTAL_PAGES} pages completed`;
+  document.getElementById('progressPercent').textContent = '100%';
+  document.getElementById('progressFill').style.width = '100%';
+
+  let html = '<div class="page">';
+  html += '<h2 class="section-title">Review your answers</h2>';
+  html += '<p class="section-helper">Review the survey before saving to Room Data. Tap any section to go back and edit.</p>';
+
+  PAGES.forEach((page, i) => {
+    const ans = state.answers[i];
+    const scopeClass = page.scope === 'org' ? 'org' : 'room';
+    const scopeLabel = page.scope === 'org' ? 'ORG' : 'ROOM';
+    html += `<div class="summary-card" data-goto="${i}" style="cursor:pointer">`;
+    html += `<h3>${page.title}<span class="scope-tag ${scopeClass}">${scopeLabel}</span></h3>`;
+
+    if (!ans || (ans.selected.size === 0 && !ans.notes && Object.values(ans.extras || {}).every(v => !v))) {
+      html += '<div class="empty">No answers</div>';
+    } else {
+      if (ans.selected && ans.selected.size > 0) {
+        ans.selected.forEach(s => {
+          if (s === "Other" && ans.otherText) {
+            html += `<div class="item">Other: ${escHTML(ans.otherText)}</div>`;
+          } else {
+            html += `<div class="item">${escHTML(s)}</div>`;
+          }
+        });
+      }
+      if (ans.extras) {
+        Object.entries(ans.extras).forEach(([k, v]) => {
+          if (v) {
+            const field = (page.extraFields || []).find(f => f.id === k);
+            html += `<div class="item">${field ? field.label : k}: ${escHTML(v)}</div>`;
+          }
+        });
+      }
+      if (ans.notes) {
+        html += `<div class="note">\uD83D\uDCDD ${escHTML(ans.notes)}</div>`;
+      }
+      if (ans.hasVoice) {
+        html += '<div class="voice-tag">\uD83C\uDF99 Voice note attached</div>';
+      }
+    }
+    html += '</div>';
+  });
+  html += '</div>';
+  area.innerHTML = html;
+  area.scrollTop = 0;
+
+  // Tap summary card to jump to that page
+  document.querySelectorAll('[data-goto]').forEach(el => {
+    el.addEventListener('click', () => {
+      state.currentPage = parseInt(el.getAttribute('data-goto'));
+      rebindNextBtn();
+      render();
+    });
+  });
+
+  document.getElementById('nextBtn').textContent = 'Save to Room Data';
+  document.getElementById('nextBtn').onclick = () => {
+    showSaveConfirmation();
+  };
+}
+
+function showSaveConfirmation() {
+  /* BACKEND: Save completed survey to Room Data
+     POST /api/rooms/{roomId}/site-survey
+     Payload: {
+       answers: state.answers (serialised),
+       completedAt: new Date().toISOString(),
+       completedBy: currentUserId
+     }
+
+     For org-scoped answers that were not overridden,
+     also update org defaults if user has admin role:
+     PUT /api/organisations/{orgId}/site-survey-defaults
+  */
+
+  const frame = document.getElementById('deviceFrame');
+  const overlay = document.createElement('div');
+  overlay.className = 'save-overlay';
+  overlay.innerHTML = `
+    <div class="check-circle">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+    </div>
+    <h2>Survey saved</h2>
+    <p>The site survey has been saved to Room Data and is available for the Design phase.</p>
+    <button id="doneBtn">Done</button>
+  `;
+  frame.appendChild(overlay);
+
+  document.getElementById('doneBtn').addEventListener('click', () => {
+    overlay.remove();
+    // Reset for fresh survey
+    state.currentPage = 0;
+    state.answers = {};
+    localStorage.removeItem(STORAGE_KEY);
+    rebindNextBtn();
+    render();
+  });
+}
+
+function rebindNextBtn() {
+  const btn = document.getElementById('nextBtn');
+  btn.onclick = null;
+  btn.onclick = () => {
+    if (state.currentPage < TOTAL_PAGES - 1) {
+      state.currentPage++;
+      render();
+    } else {
+      showSummary();
+    }
+  };
+}
+
+// Initial render
+render();
+</script>
+
+</body>
+</html>
