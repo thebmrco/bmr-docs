@@ -24,7 +24,8 @@ const releaseNotes = {
     slug: '/release-notes',
   },
   items: [
-    newDoc('release-notes/2026-11-release'),
+    newDoc('release-notes/2026-12-release'),
+    'release-notes/2026-11-release',
     updatedDoc('release-notes/2026-10-release-2.4'),
     'release-notes/2026-10-release-2.3',
     'release-notes/2026-09-release-2.2',

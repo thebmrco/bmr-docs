@@ -1,0 +1,299 @@
+---
+title: "December 2026: web 2026.12.0"
+sidebar_label: December 2026
+description: BMR Studio v2 moves, turns and sizes items with three tools, locks what is done, measures as you work, places room configurations that fit, cables the room around the codec, and builds better designs from scans.
+---
+
+import Icon from '@site/src/components/Icon'
+import Figure from '@site/src/components/Figure'
+
+# December 2026: web 2026.12.0
+
+This release is **BMR Studio v2**. Three tools, **Move**, **Rotate** and **Scale**, replace the old buttons. You can **lock** what is finished, **measure** as you work and see only the sizes that matter. **Room configurations** place only where they fit, and **cables** run as a star around the codec.
+
+The web update is 2026.12.0, live on 10 December 2026. The release before this one is [November 2026](2026-11-release).
+
+Features marked <FeatureToggleTag /> are switched on per organisation.
+
+---
+
+## Web Platform (2026.12.0) {#web-platform}
+
+<details className="bmr-details">
+<summary className="bmr-summary">
+  <span style={{display:"inline-flex", alignItems:"center", gap:"10px"}}>
+    <Icon name="rotate-3d" size="1.1em" /> Move, Rotate and Scale
+  </span>
+</summary>
+
+- **Three tools.** Select an item and the action bar offers **Move** (key **1**), **Rotate** (**2**) and **Scale** (**3**), each with its name under its icon. Dock the bar at the top of the screen, or keep it beside the item.
+- **Move** shows an arrow for each way the item may go. A wall item slides along its wall and up or down, never into it. Items on a stand stay on their mount.
+- **Rotate** draws three rings: **Turn**, **Tilt** and **Roll**. Drag a ring, or type the angle. **90°** and **Flip** are one click.
+- **Scale** draws handles on each side, or type **L**, **W** and **H** in the action bar. Sizes snap to 5 cm. Hold **Alt** for any size.
+- **Tap to select, drag what is selected.** A drag on an item you haven't selected turns the camera, so nothing moves by accident.
+- **Focus while you move.** The panels fade out, and the position reads **X · Z**. An item that runs into another turns amber.
+- **Nothing goes through the floor.** Items may float, overlap or leave the room. Overlaps are only marked.
+
+<Figure
+  src="/img/release/2026-12-studio-rotate.jpg"
+  alt="BMR Studio in Equipment mode: a ceiling microphone selected with the Rotate tool, its Turn and Tilt rings drawn around it, and the action bar docked at the top with Move, Rotate, the Turn, Tilt and Roll fields, 90° and Flip"
+  caption="Rotate on a ceiling microphone, with the action bar docked at the top."
+/>
+
+<Notice kind="design" />
+
+</details>
+
+---
+
+<details className="bmr-details">
+<summary className="bmr-summary">
+  <span style={{display:"inline-flex", alignItems:"center", gap:"10px"}}>
+    <Icon name="ruler" size="1.1em" /> Lock, measure and see the sizes that matter
+  </span>
+</summary>
+
+- **Lock** an item from its toolbar, or a whole line from its lock in the BOM. A locked item can't be picked, moved or deleted, so a click goes through to what is behind it.
+- **Measure** lines are saved with the design. They snap to corners and edges, lock to 0°, 45° and 90°, and undo like any change.
+- **The dimensions follow what you do.** Nothing selected: the room's length and width along its own walls, also in an L-shaped room. One item selected: its L, W and H. While you move: the gaps to the nearest wall or item.
+- **No more dashed blue line** around the design. Items stay inside the room by its walls.
+
+<Figure
+  src="/img/release/2026-12-studio-lock.jpg"
+  alt="BMR Studio with nothing selected: the room's length, width and height drawn along its walls, and in the BOM a closed green lock on Grand Executive Highback Chair – 1"
+  caption="Nothing selected: the room's sizes along its walls. Chair 1 is locked in the BOM."
+/>
+
+<Notice kind="design" />
+
+</details>
+
+---
+
+<details className="bmr-details">
+<summary className="bmr-summary">
+  <span style={{display:"inline-flex", alignItems:"center", gap:"10px"}}>
+    <Icon name="equipment" size="1.1em" /> Placing
+  </span>
+</summary>
+
+- **See where it can go.** While you add or move an item, every place it fits turns see-through green: floor, ceiling, table tops, walls and stands. The wall under the pointer is named.
+- **Outside or inside.** A room scheduler on a wall gets **Outside** / **Inside**, to hang it on the corridor side.
+- **Table devices stand only on real table tops.** An item for a wall or a table goes on the table you aim at.
+- **Repeat** works for a group, and **Shift-click** on a group member adds or removes the whole group.
+- **Placement warnings** are off by default. Turn them on in **View settings**. Labels are short and name what is in the way, and seated people are never flagged.
+
+<Figure
+  src="/img/release/2026-12-studio-placing.jpg"
+  alt="A Room Navigator for the table being added: the table top is see-through green where it fits, and orange lines give the gaps to the nearest items"
+  caption="Adding a table device: the table top turns green, and the gaps are measured as you go."
+/>
+
+<Notice kind="design" />
+
+</details>
+
+---
+
+<details className="bmr-details">
+<summary className="bmr-summary">
+  <span style={{display:"inline-flex", alignItems:"center", gap:"10px"}}>
+    <Icon name="brick-wall" size="1.1em" /> Structurals: the room as a list
+  </span>
+</summary>
+
+- **A structure list** on the left: floor, ceiling, every wall with its length, and its doors and windows. Click a row to select it, lock it from its row, and add with **+**.
+- **Doors and windows** show their new size live while you drag, and move onto another wall when you drag them there.
+- **Wall transparency** has its own switch in Structurals, off by default.
+
+<Figure
+  src="/img/release/2026-12-studio-structure-list.jpg"
+  alt="BMR Studio in Structurals mode: the structure list on the left with floor, ceiling, each wall with its length and its doors and windows; Wall 2 is selected in the list and in the room"
+  caption="The structure list, with Wall 2 selected."
+/>
+
+</details>
+
+---
+
+<details className="bmr-details">
+<summary className="bmr-summary">
+  <span style={{display:"inline-flex", alignItems:"center", gap:"10px"}}>
+    <Icon name="target" size="1.1em" /> Camera, toolbar and thumbnails
+  </span>
+</summary>
+
+- **Studio opens on Overview.** The preset views turn with the room, so **Overview** looks along the walls of a scanned room too.
+- **One Target button** (or **F**): it focuses on the selection, or resets the view with nothing selected.
+- **Undo and Redo** sit before the **2D · 3D** switch, always visible to editors, greyed out when there is nothing to undo.
+- **In a Coverage view** the ceiling turns see-through, and the devices of that coverage stand out.
+- **Thumbnails.** Capture the view, crop it, or upload a picture. **Delete** puts back the default image.
+
+<Figure
+  src="/img/release/2026-12-studio-camera-toolbar.jpg"
+  alt="BMR Studio in View mode: Undo and Redo before the 2D, Split and 3D switch at the top, and the Overview preset with the Target button and zoom at the bottom"
+  caption="Undo and Redo before 2D · 3D, and the Target button beside the preset views."
+/>
+
+</details>
+
+---
+
+<details className="bmr-details">
+<summary className="bmr-summary">
+  <span style={{display:"inline-flex", alignItems:"center", gap:"10px"}}>
+    <Icon name="list-checks" size="1.1em" /> The BOM (Bill of Materials)
+  </span>
+</summary>
+
+- **One header**: **Add** opens the catalog, **Export** holds every export, and a click on the title folds all groups.
+- **Select all**, and **Sort** by name or quantity.
+- **One numbered line per object**, such as **Ceiling Mic – 2**, so a line is always one thing in the room. The products inside a bundle can be selected too.
+- **Every list of design items** groups as the BOM does: **Equipment**, **Infrastructure**, **Accessories**, **Cables**.
+
+<Figure
+  src="/img/release/2026-12-studio-bom.png"
+  alt="The BOM panel: the header with Add and Export, Select all and Sort, the Equipment group with a bundle of four items, numbered lines such as Grand Executive Highback Chair – 1, and a lock on each line"
+  caption="The BOM: one header, Select all, Sort and one numbered line per object."
+  variant="inset"
+  maxWidth={240}
+/>
+
+</details>
+
+---
+
+<details className="bmr-details">
+<summary className="bmr-summary">
+  <span style={{display:"inline-flex", alignItems:"center", gap:"10px"}}>
+    <Icon name="layout" size="1.1em" /> Room configurations that fit
+  </span>
+</summary>
+
+- **A list you can search.** Room configurations show as a list or as tiles. Search by name, platform or brand, sort by any column, and filter on **Fits room of … m²**. Each names its **solution** and **hardware** provider.
+- **Only what fits.** A configuration that doesn't fit the room is greyed out with the reason, and is never placed outside the room.
+- **Moves as one.** A placed configuration moves as one group and lands on the nearest wall, facing the right way.
+- **Logos and panel murals** can be placed in the configuration editor.
+- **Sized from its layout** when you save it. A copy is named before it is made.
+
+See [Default Room Configuration](../lifecycle/design/default-room-configuration).
+
+<Figure
+  src="/img/release/2026-12-room-configurations-list.jpg"
+  alt="Organisation › Room Configurations, BMR Defaults tab: a list with a search field, the Fits room of … m² filter, and columns for name, solution provider, hardware technology provider, room size, people, equipment and modified"
+  caption="Room configurations as a list, with search and the Fits room filter."
+/>
+
+</details>
+
+---
+
+<details className="bmr-details">
+<summary className="bmr-summary">
+  <span style={{display:"inline-flex", alignItems:"center", gap:"10px"}}>
+    <Icon name="cable" size="1.1em" /> Cables: a star around the codec
+  </span>
+</summary>
+
+Cable mode is still **Beta**. Check a route before you build from it.
+
+- **The room is cabled as a star** around the codec. A switch is added only when the PoE devices outnumber the codec's PoE ports, and the warning offers **Add switch**.
+- **Split and merge** a cable's runs from one toolbar, and **reset** one cable without touching the others.
+- **Runs you drag are saved** with the cable, not just for the session.
+- **Cables to angled walls** go straight to them, instead of the long way round.
+
+<Figure
+  src="/img/release/2026-12-studio-cable-star.jpg"
+  alt="BMR Studio in Cable mode: the Connections list on the left, and in the room the cables running from the video bar to the displays, the ceiling microphone and the outlets"
+  caption="Cable mode: every cable runs to the codec."
+/>
+
+<Notice kind="design" />
+
+</details>
+
+---
+
+<details className="bmr-details">
+<summary className="bmr-summary">
+  <span style={{display:"inline-flex", alignItems:"center", gap:"10px"}}>
+    <Icon name="audio-lines" size="1.1em" /> Acoustics: one Overview <FeatureToggleTag />
+  </span>
+</summary>
+
+<FeatureToggle />
+
+- **One Overview** replaces the five tabs: **Score**, **Suggestions** and **Details**. **Room modes** are under **Details**.
+- **Design | Measured.** A measured room shows the design and the room as measured side by side.
+- **The score on the Acoustics button,** in every mode, and it follows when you add or move absorbers.
+- **In Acoustics, the BOM lists the acoustic treatment** only.
+- **Every score reads the same** on the web, in the Studio and in BMR Mobile.
+
+<Figure
+  src="/img/release/2026-12-studio-acoustics-overview.jpg"
+  alt="BMR Studio in Acoustics mode: the Overview on the right with Design 4.5 and Measured 4.5, the score ring and Suggestions; the reverberation chart over the room; the Acoustics mode button shows 4.5"
+  caption="The Acoustics Overview, with the score on the Acoustics button."
+/>
+
+<Notice kind="acoustics" />
+
+</details>
+
+---
+
+<details className="bmr-details">
+<summary className="bmr-summary">
+  <span style={{display:"inline-flex", alignItems:"center", gap:"10px"}}>
+    <Icon name="scan" size="1.1em" /> Better designs from scans and AR
+  </span>
+</summary>
+
+- **A scanned display is a generic display**, named by its size, such as **Generic display 55"**, on a generic floor stand that is on the BOM.
+- **Choose the display stand.** An Admin picks it in **Preferences › Scan models › Display stand**. See [Scan models](../structure/organisation#scan-models).
+- **An object the scan found twice** becomes one item. **Sofas and benches count their seats.**
+- **Colours read from marker photos are kept**, so every design from the same scan gets the same colours.
+- **AR designs get their own start.** Opening an AR Design in BMR Studio keeps everything you placed in AR, whichever start you choose.
+
+<Figure
+  src="/img/release/2026-12-scan-models.jpg"
+  alt="Organisation › Preferences › Scan models: the model placed for each kind of scanned object, from Chair to Sofa, then Display and Display stand, each with a Choose button"
+  caption="Preferences › Scan models, with the new Display stand row."
+/>
+
+</details>
+
+---
+
+<details className="bmr-details">
+<summary className="bmr-summary">
+  <span style={{display:"inline-flex", alignItems:"center", gap:"10px"}}>
+    <Icon name="catalog" size="1.1em" /> Catalog: supported platforms
+  </span>
+</summary>
+
+- **Supported platforms.** Video devices with a codec, control panels and tablets list the meeting platforms they support: **Webex**, **Microsoft Teams**, **Zoom**, **Google Meet** and **BYOD**. Filter the catalog by platform, also in BMR Studio.
+- **Search the equipment list by catalog** in the advanced search.
+
+</details>
+
+---
+
+<details className="bmr-details">
+<summary className="bmr-summary">
+  <span style={{display:"inline-flex", alignItems:"center", gap:"10px"}}>
+    <Icon name="activity-log" size="1.1em" /> More in this release
+  </span>
+</summary>
+
+- **Dates and numbers read the same everywhere:** **26 Jul 2026, 3:45 PM**, and at most two decimals, in your language.
+- **Acoustic search** finds a measurement by its loudspeaker or microphone.
+- **The audit trail** now records users, restores, API tokens, share links, changes to organisations, locations and rooms, and design activation, with the app or browser that made the change.
+- **A faster Studio** that uses less memory, so large designs open and turn more smoothly.
+- **Security fixes** from our latest security review.
+- **Smaller fixes** to Studio, placement, cables and the acoustics engine.
+
+</details>
+
+---
+
+<p className="release-end">End of Release Notes</p>
