@@ -3,25 +3,30 @@
  *
  *   <CreditFacts />      the "at a glance" fact grid
  *   <CreditTiers />      the table of price per credit by annual volume
- *   <CreditCalculator /> pick quantities, see the yearly total, the tier and the cost
+ *   <CreditCalculator /> pick quantities, see the yearly total, the tier and the cost, then copy a
+ *                        link to the estimate or send it to BMR as an offer request
  *
  * They all read lib/pricing.ts, so the page has one set of prices.
  *
  * Usage in MDX:
  *   import CreditCalculator, {CreditFacts, CreditTiers} from '@site/src/components/CreditCalculator'
  */
-import { useId, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import FactGrid from '../FactGrid'
 import {
   GROUPS,
   ITEMS,
   MAX_QUANTITY,
+  OFFER_EMAIL,
   TIERS,
   cleanQuantity,
   estimate,
   formatCredits,
   formatEuro,
+  fromQuery,
+  offerEmail,
   tierRange,
+  toQuery,
 } from './lib/pricing'
 import styles from './styles.module.css'
 
@@ -106,7 +111,46 @@ export default function CreditCalculator() {
     Object.fromEntries(ITEMS.map((i) => [i.id, String(i.start ?? 0)])),
   )
 
-  const result = estimate(Object.fromEntries(Object.entries(typed).map(([id, text]) => [id, toNumber(text)])))
+  const [copied, setCopied] = useState(false)
+  const loaded = useRef(false)
+
+  const quantities = Object.fromEntries(Object.entries(typed).map(([id, text]) => [id, toNumber(text)]))
+  const result = estimate(quantities)
+  const query = toQuery(quantities)
+
+  // A saved link opens with its own quantities. Read after the first render, so the page the server
+  // built (with the example quantities) and the page in the browser start out the same.
+  useEffect(() => {
+    const saved = fromQuery(window.location.search)
+    if (saved) setTyped(Object.fromEntries(Object.entries(saved).map(([id, n]) => [id, String(n)])))
+    loaded.current = true
+  }, [])
+
+  // Keep the address bar in step with the quantities, so a bookmark or a copied address saves the estimate.
+  useEffect(() => {
+    if (!loaded.current) return
+    const { pathname, hash } = window.location
+    window.history.replaceState(window.history.state, '', `${pathname}${query}${hash}`)
+    setCopied(false)
+  }, [query])
+
+  /** The address of this estimate, opening at the calculator. */
+  const link = () => `${window.location.origin}${window.location.pathname}${query}#calculator`
+
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(link())
+      setCopied(true)
+    } catch {
+      // No clipboard (an older browser or an insecure page): the address bar holds the same link.
+      window.prompt('Copy this link to your estimate:', link())
+    }
+  }
+
+  const requestOffer = () => {
+    const { subject, body } = offerEmail(result, link())
+    window.location.href = `mailto:${OFFER_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+  }
 
   return (
     <div className={styles.root}>
@@ -185,6 +229,23 @@ export default function CreditCalculator() {
           <dd className={styles.note}>Annual cost ÷ 12</dd>
         </div>
       </dl>
+
+      <div className={styles.actions}>
+        <p className={styles.actionsNote}>
+          Save this estimate as a link, or send it to BMR and we will reply with an offer.
+        </p>
+        <div className={styles.buttons}>
+          <button type="button" className="button button--secondary" onClick={copyLink}>
+            {copied ? 'Link copied' : 'Copy link'}
+          </button>
+          <button type="button" className="button button--primary" onClick={requestOffer}>
+            Request an offer
+          </button>
+        </div>
+        <span className={styles.srOnly} aria-live="polite">
+          {copied ? 'Link to this estimate copied' : ''}
+        </span>
+      </div>
     </div>
   )
 }
