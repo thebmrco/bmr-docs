@@ -118,3 +118,61 @@ export function tierRange(tier: Tier): string {
     ? `${formatCredits(tier.from)}+ credits`
     : `${formatCredits(tier.from)}–${formatCredits(tier.to)} credits`
 }
+
+/*
+ * Saving and forwarding an estimate. The site has no server, so an estimate lives in its link: every
+ * quantity that is not 0 becomes a query parameter named after the item id (?creator-seat=4&model-3d=10).
+ * The link reopens the calculator with the same quantities, and the offer email carries both the lines
+ * and the link, so BMR sees exactly what the reader worked out.
+ */
+
+/** Where "Request an offer" sends the estimate. */
+export const OFFER_EMAIL = 'office@bettermeetingrooms.com'
+
+/** Quantities → '?creator-seat=4&model-3d=10'. Lines at 0 are left out; no lines gives ''. */
+export function toQuery(quantities: Record<string, number>): string {
+  const params = new URLSearchParams()
+  for (const item of ITEMS) {
+    const quantity = cleanQuantity(quantities[item.id] ?? 0)
+    if (quantity > 0) params.set(item.id, String(quantity))
+  }
+  const query = params.toString()
+  return query ? `?${query}` : ''
+}
+
+/**
+ * A link's query → quantities for every item, or null when the link names no item (an ordinary visit,
+ * which keeps the calculator's example quantities). Unknown parameters are ignored; an item missing from
+ * a saved link counts as 0.
+ */
+export function fromQuery(search: string): Record<string, number> | null {
+  const params = new URLSearchParams(search)
+  if (!ITEMS.some((item) => params.has(item.id))) return null
+  return Object.fromEntries(ITEMS.map((item) => [item.id, cleanQuantity(Number(params.get(item.id) ?? 0))]))
+}
+
+/** The subject and plain-text body of the offer request, ready for a mailto: link. */
+export function offerEmail(result: Estimate, link: string): { subject: string; body: string } {
+  const lines = result.lines
+    .filter((line) => line.quantity > 0)
+    .map((line) => `- ${line.item.label}: ${line.quantity} × ${line.item.credits} credits = ${formatCredits(line.credits)} credits`)
+  const body = [
+    'Hello BMR,',
+    '',
+    'Please send us an offer for the following:',
+    '',
+    ...(lines.length ? lines : ['- (no items chosen yet)']),
+    '',
+    `Total credits per year: ${formatCredits(result.totalCredits)}`,
+    `Cost per credit: ${formatEuro(result.tier.price)} (Tier ${result.tier.tier})`,
+    `Annual cost: ${formatEuro(result.annual)}`,
+    `Monthly equivalent: ${formatEuro(result.monthly)}`,
+    '',
+    `Estimate: ${link}`,
+    '',
+    'Company:',
+    'Contact person:',
+    '',
+  ].join('\n')
+  return { subject: `Offer request: ${formatCredits(result.totalCredits)} BMR credits per year`, body }
+}

@@ -7,8 +7,11 @@ import {
   estimate,
   formatCredits,
   formatEuro,
+  fromQuery,
+  offerEmail,
   tierFor,
   tierRange,
+  toQuery,
 } from '../lib/pricing'
 
 describe('tiers', () => {
@@ -143,5 +146,41 @@ describe('formatting', () => {
   it('writes credit counts with a thousands separator', () => {
     expect(formatCredits(40)).toBe('40')
     expect(formatCredits(1000)).toBe('1,000')
+  })
+})
+
+describe('saving and forwarding', () => {
+  it('writes only the lines that are not 0 into the link', () => {
+    expect(toQuery({ 'creator-seat': 4, 'model-3d': 10, support: 0 })).toBe('?creator-seat=4&model-3d=10')
+    expect(toQuery({})).toBe('')
+  })
+
+  it('reads a saved link back into the same quantities', () => {
+    const quantities = { 'creator-seat': 12, onboarding: 8 }
+    const read = fromQuery(toQuery(quantities))!
+    expect(read['creator-seat']).toBe(12)
+    expect(read.onboarding).toBe(8)
+    expect(read['model-3d']).toBe(0)
+    expect(estimate(read).annual).toBe(estimate(quantities).annual)
+  })
+
+  it('leaves an ordinary visit alone and tidies odd values', () => {
+    expect(fromQuery('')).toBeNull()
+    expect(fromQuery('?utm_source=mail')).toBeNull()
+    const read = fromQuery('?creator-seat=-3&model-3d=2.7&support=abc')!
+    expect(read['creator-seat']).toBe(0)
+    expect(read['model-3d']).toBe(2)
+    expect(read.support).toBe(0)
+  })
+
+  it('puts every chosen line, the totals and the link into the offer email', () => {
+    const result = estimate({ 'creator-seat': 5, 'model-3d': 2 })
+    const { subject, body } = offerEmail(result, 'https://example.test/licensing?creator-seat=5&model-3d=2')
+    expect(subject).toBe('Offer request: 56 BMR credits per year')
+    expect(body).toContain('- Creator seat (Admin / Designer): 5 × 10 credits = 50 credits')
+    expect(body).toContain('- 3D model creation: 2 × 3 credits = 6 credits')
+    expect(body).toContain('Annual cost: €6,160')
+    expect(body).toContain('Estimate: https://example.test/licensing?creator-seat=5&model-3d=2')
+    expect(body).not.toContain('Support:')
   })
 })
