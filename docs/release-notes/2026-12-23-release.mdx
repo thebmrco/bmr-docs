@@ -1,0 +1,184 @@
+---
+title: "December 2026 update: web 2026.12.1"
+sidebar_label: December 2026 update
+description: BMR Studio lists the design as Items with search, shows the scan's photos beside the room, adjusts display mounts by hand, edits walls by their edges, keeps a version history you can restore, and draws the room's reverberation in Acoustics.
+---
+
+import Icon from '@site/src/components/Icon'
+import Figure from '@site/src/components/Figure'
+
+# December 2026 update: web 2026.12.1
+
+The BOM is now **Items**, with search and five fixed sections. The scan's **photos** sit beside the room, **mounts** can be adjusted by hand, **walls** are edited by their edges, and every design keeps a **version history** you can restore.
+
+The web update is 2026.12.1, live on 23 December 2026. The release before this one is [December 2026](2026-12-release).
+
+Features marked <FeatureToggleTag /> are switched on per organisation.
+
+---
+
+## Web Platform (2026.12.1) {#web-platform}
+
+<details className="bmr-details">
+<summary className="bmr-summary">
+  <span style={{display:"inline-flex", alignItems:"center", gap:"10px"}}>
+    <Icon name="list-checks" size="1.1em" /> The BOM is now Items
+  </span>
+</summary>
+
+- **Five fixed sections:** **Equipment**, **Generics**, **Shapes**, **Cables** and **Structure**. Each mode lists its own, View shows all five.
+- **Search** by name or label (**Ctrl/Cmd + F**). It opens the sections where it finds something, and keeps the search when you change mode.
+- **Select** puts a tick box on every row. Tick several rows to move, turn, lock or delete them together.
+- **A room configuration is one row**, and a cable row shows its length and both ends.
+
+<Figure
+  src="/img/release/2026-12-23-items-select.jpg"
+  alt="The Items panel: the header with search, add and export, 3 selected, the Equipment section with a group of four items, and three Grand Executive Highback Chairs ticked"
+  caption="Items, with three chairs ticked."
+  variant="inset"
+  maxWidth={240}
+/>
+
+</details>
+
+---
+
+<details className="bmr-details">
+<summary className="bmr-summary">
+  <span style={{display:"inline-flex", alignItems:"center", gap:"10px"}}>
+    <Icon name="photo" size="1.1em" /> The scan's photos beside the room
+  </span>
+</summary>
+
+- **A column of photos** runs down the left of the room, newest first. Close it with **Shift + M**. Studio remembers your choice for each design.
+- **Each placed photo has a numbered pin** in the room. A click on a photo turns the view toward its wall, with the whole room in sight.
+- **Only the design's own scan.** A design not based on a scan shows no photos, and the pins turn with the room.
+
+<Figure
+  src="/img/release/2026-12-23-markers.jpg"
+  alt="BMR Studio in View mode: a column of marker photos down the left edge, and in the room numbered green pins 8, 9 and 10 where the photos were taken"
+  caption="The scan's photos beside the room, with numbered pins."
+/>
+
+</details>
+
+---
+
+<details className="bmr-details">
+<summary className="bmr-summary">
+  <span style={{display:"inline-flex", alignItems:"center", gap:"10px"}}>
+    <Icon name="equipment" size="1.1em" /> Adjust a display mount
+  </span>
+</summary>
+
+- **Adjust** (key **4**) is in the action bar of an adjustable mount. Each mounting point shows an arrow for every way it moves.
+- **Drag an arrow**, or type the height and sideways travel in **cm** under **Adjustment**. Each point shows its range, such as **−40 to 5 cm**.
+- **Pick a mount for a display.** A display that only hangs on a mount offers the room's matching mounts, or a catalog mount it fits. The display and mount are placed together, as one group.
+
+<Figure
+  src="/img/release/2026-12-23-mount-adjust.jpg"
+  alt="A Dual Display Stand in Adjust mode: red and green arrows on its two mounting points, with the displays see-through behind"
+  caption="Adjust on a display stand: one pair of arrows per mounting point."
+/>
+
+<Notice kind="design" />
+
+</details>
+
+---
+
+<details className="bmr-details">
+<summary className="bmr-summary">
+  <span style={{display:"inline-flex", alignItems:"center", gap:"10px"}}>
+    <Icon name="brick-wall" size="1.1em" /> Walls by their edges
+  </span>
+</summary>
+
+- **A selected wall turns green**, and its ends and top are drawn as orange lines. Drag an end along the floor, or the top to set the height.
+- **Type a length or an angle** where it is shown. A new angle turns the wall about its corner, and the walls beyond follow.
+- **Each mode fades what it doesn't edit.** In Structurals the equipment is see-through, in Acoustics the room. The wall transparency switch is saved with the design.
+
+<Figure
+  src="/img/release/2026-12-23-wall-edges.jpg"
+  alt="BMR Studio in Structurals mode: Wall 3 selected, tinted green, with orange edges, its length 5.52 and the corner angles 90.1° and 91.1° shown with a pencil to edit"
+  caption="A selected wall, with its length and corner angles to type in."
+  variant="inset"
+  maxWidth={660}
+/>
+
+</details>
+
+---
+
+<details className="bmr-details">
+<summary className="bmr-summary">
+  <span style={{display:"inline-flex", alignItems:"center", gap:"10px"}}>
+    <Icon name="sync-now" size="1.1em" /> Version history
+  </span>
+</summary>
+
+- **Version history** opens from the design menu, with the number of versions. Each version shows who saved it, when, and how many items it holds.
+- **Restore** makes an older version the current one, marked **Restored from**. The version before is kept, and **Undo** takes the restore back.
+- **Rename** a version in place, or delete it.
+
+<Figure
+  src="/img/release/2026-12-23-version-history.jpg"
+  alt="The Version history dialog: Version 17 marked Current version, then Versions 16 to 12, each with the date, the number of elements and who saved it"
+  caption="Version history, from the design menu."
+  variant="inset"
+  maxWidth={400}
+/>
+
+</details>
+
+---
+
+<details className="bmr-details">
+<summary className="bmr-summary">
+  <span style={{display:"inline-flex", alignItems:"center", gap:"10px"}}>
+    <Icon name="audio-lines" size="1.1em" /> Acoustics: the reverberation at a glance <FeatureToggleTag />
+  </span>
+</summary>
+
+<FeatureToggle />
+
+- **A sound wave crosses the room** as Acoustics opens.
+- **The RT60 chart scales to its data.** The measurement is always orange, against the DIN 18041 target range.
+- **Suggestions and Details fold** like the Items panel.
+
+<Figure
+  src="/img/release/2026-12-23-acoustics-rt60.jpg"
+  alt="The Acoustics Overview: Design 4.1 and Measured 4.1, the score ring, the reverberation time chart with the measured curve in orange over the green target range, then Reverberation, Bass balance and Speech-to-noise"
+  caption="The Acoustics Overview, with the RT60 chart opened."
+  variant="inset"
+  maxWidth={240}
+/>
+
+<Notice kind="acoustics" />
+
+</details>
+
+---
+
+<details className="bmr-details">
+<summary className="bmr-summary">
+  <span style={{display:"inline-flex", alignItems:"center", gap:"10px"}}>
+    <Icon name="activity-log" size="1.1em" /> More in this release
+  </span>
+</summary>
+
+- **Room configurations** stay in one piece when dragged, and move to another wall only on **Move here**. A selected configuration has move arrows.
+- **Park equipment outside the room**, and bring it back.
+- **Floor and table items can be lifted** on their **Y** arrow, and stay where you put them. Ceiling items drag along the ceiling.
+- **Studio opens faster**, and glides into its Overview once the design has loaded.
+- **Presenting on a phone or tablet** keeps Standard quality, and says when high quality is being prepared.
+- **Every microphone's coverage** is drawn the same way.
+- **New rooms get your organisation's default usage type.**
+- **A mural's original picture** can be downloaded.
+- **Fixes:** chairs replaced from the catalog no longer land on the table, item boxes follow their models, and large downloads are no longer cut off after 30 seconds.
+
+</details>
+
+---
+
+<p className="release-end">End of Release Notes</p>
