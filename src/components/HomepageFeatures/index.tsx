@@ -98,15 +98,15 @@ function DoorCard({role, title, tasks, typical, device, cta, link, variant}: Doo
 
 const LatestRelease = {
   date: 'December 2026',
-  title: 'BMR Studio v2: move, rotate and scale',
-  text: 'Three tools to move, turn and size items, locks and live measurements, room configurations that fit, cables as a star around the codec, and better designs from scans.',
-  link: '/docs/release-notes/2026-12-release',
+  title: 'Items with search, photos beside the room, mounts you can adjust',
+  text: 'The BOM is now Items, the scan\'s photos sit beside the room, display mounts adjust by hand, walls are edited by their edges, and every design keeps a version history.',
+  link: '/docs/release-notes/2026-12-23-release',
 };
 
 const EarlierReleases = [
+  {date: 'Dec 2026', title: 'BMR Studio v2: move, rotate and scale', link: '/docs/release-notes/2026-12-release'},
   {date: 'Nov 2026', title: 'BMR Studio opens in View mode, and cables follow the room', link: '/docs/release-notes/2026-11-release'},
   {date: 'Oct 2026', title: '2.4: cables by connection, bundles and acoustic proposals', link: '/docs/release-notes/2026-10-release-2.4'},
-  {date: 'Oct 2026', title: '2.3: BMR Mobile 2.3 room photo and clearer acoustics, presentation mode in Studio', link: '/docs/release-notes/2026-10-release-2.3'},
 ];
 
 function WhatsNew() {
