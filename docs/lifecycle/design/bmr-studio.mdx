@@ -31,7 +31,7 @@ In a room's **Designs** tab, press **New Design**. On a scan, **Turn into Design
 
 **Furnished** means each object the scan found becomes one model of its kind: your organisation's own, set under [Scan models](../../structure/organisation#scan-models), or else a generic one. It is coloured like the real object where a marker photo or the scan's mesh shows its colour. What doesn't belong in a meeting room, such as a bed or a kitchen appliance, is left out.
 
-A scanned **display** with no model of yours is a screen scaled to the size the scan found, with a cart under it if it stands on the floor. The [BOM](#bom) counts the screen as a generic display with its size, for example **Generic display 65"**.
+A scanned **display** with no model of yours is a screen scaled to the size the scan found, with a cart under it if it stands on the floor. [Items](#bom) counts the screen as a generic display with its size, for example **Generic display 65"**.
 
 ### The welcome {#the-welcome}
 
@@ -67,18 +67,19 @@ An Admin can have every new room scan make a design by itself: **Preferences ›
 ## <Icon name="layout" size="1em" /> The screen at a glance {#the-screen}
 
 <Callouts
-  src="/img/design/studio-screen.jpg"
-  alt="BMR Studio in View mode with the Aquarium design in 3D. The BOM is open on the left, the toolbar runs along the top with the design name, the view controls and a Share button, the Properties tab is open on the right and the modes are along the bottom"
-  caption="BMR Studio in View mode, with the BOM open on the left."
+  src="/img/design/studio-screen-items.jpg"
+  alt="BMR Studio in View mode with the Digital Twin Aqua design in 3D. Items is open on the left, the scan's photos run down beside it, the toolbar runs along the top with the design name and the view controls, and the modes are along the bottom"
+  caption="BMR Studio in View mode, with Items and the scan's photos on the left."
   pins={[
-    {x: 16.0, y: 4.8, title: 'Design name', text: 'Opens a menu: Rename, Set as active design, Duplicate, Export, Version history, Share and Delete.'},
-    {x: 18.5, y: 9.0, title: 'BOM', text: <>Every item in the room, in View and Equipment. See <a href="#bom">BOM</a>.</>},
-    {x: 49.9, y: 7.8, title: 'View controls', text: <>2D · Split · 3D, View settings, Coverage, Camera, Render mode and Measure. See <a href="#view">View</a>.</>},
-    {x: 90.8, y: 2.9, title: 'Share', text: <>For Admins: a view-only link for people without an account. See <a href="./share-a-design">Share a Design</a>.</>},
-    {x: 96.4, y: 9.1, title: 'Sidebar tabs', text: 'Properties, Presentation and Versions in View. Each mode has its own tabs.'},
-    {x: 77.4, y: 95.5, title: 'Modes', text: 'View, Structurals, Equipment, Cables, then Present. Extra modes, like Acoustics, show when they are switched on for your organisation.'},
+    {x: 15.4, y: 3.2, title: 'Design name', text: 'Opens a menu: Rename, Set as active design, Duplicate, Export, Version history, Share and Delete.'},
+    {x: 8.5, y: 7.4, title: 'Items', text: <>Every item in the room, with search. See <a href="#bom">Items</a>.</>},
+    {x: 22.1, y: 38.0, title: 'Marker photos', text: <>The scan's photos, with a numbered pin in the room for each. See <a href="#markers">Marker photos</a>.</>},
+    {x: 57.4, y: 2.4, title: 'View controls', text: <>2D · Split · 3D, View settings, Coverage, Camera, Render mode and Measure. See <a href="#view">View</a>.</>},
+    {x: 32.7, y: 96.0, title: 'Modes', text: 'View, Structurals, Equipment, Cables, then Present. Extra modes, like Acoustics, show when they are switched on for your organisation.'},
   ]}
 />
+
+On the right, out of the picture, are **Share** and the sidebar: **Properties** and **Presentation** in View, and each mode's own tabs.
 
 **The toolbar, left to right:**
 
@@ -106,7 +107,7 @@ The modes read left to right, as the steps a room is designed in. A green arrow 
   { problem: 'No modes at the bottom', fix: 'You can view, not edit. Shared designs and read-only access open in View only' },
 ]} />
 
-A design opens in **View**. **Versions** is in the sidebar in the four main modes. The **BOM** is not a tab: in **View** and **Equipment** it [opens on the left](#bom). The first time you open each mode, a short **guided tour** shows you around.
+A design opens in **View**. **Items** is not a tab: it [opens on the left](#bom) and lists what the mode edits. Each mode fades what it doesn't edit: the furniture in **Structurals**, the room in **Acoustics**. The first time you open each mode, a short **guided tour** shows you around.
 
 <a id="-what-you-can-do" />
 
@@ -125,7 +126,7 @@ The controls for looking sit together in the middle of the toolbar, in every mod
 | <Icon name="radar" size="1em" /> **Coverage** | What the cameras, microphones, displays and loudspeakers reach. See [Coverage](#coverage). |
 | <Icon name="video" size="1em" /> **Camera** | Preset views (**Overview**, **Top**, four **Sides**) and your saved ones. **In room** (View mode) walks the room at eye height, **Camera view** sees what a device camera sees, **Center camera on object** frames your selection. See [Moving the camera](#camera). |
 
-Next to them: **Render mode** (View mode only, see [Render modes](#render-modes)), **Measure**, and **Markers** from the scan once the room has some. The **Presentation tab** saves views to [present](#presenting-a-design).
+Next to them: **Render mode** (View mode only, see [Render modes](#render-modes)) and **Measure**. The scan's photos run down the left of the room: see [Marker photos](#markers). The **Presentation tab** saves views to [present](#presenting-a-design).
 
 ### Moving the camera {#camera}
 
@@ -151,6 +152,20 @@ Above the modes, in 3D and in 2D:
 - **Camera view** lists one entry per camera device and looks through its widest lens. Zoom in up to the lens's optical × digital zoom. The view pans and tilts within the lens's range.
 
 **Compass.** At the top right of the 3D view. Its needle turns with the view, so the red half always points north. Click **N**, **E**, **S** or **W** to look that way, also in a shared view. It is greyed out when the room was scanned without a compass bearing. The north comes from the compass of the iPhone or iPad that scanned the room, and some covers disturb that compass. If the north looks wrong, [scan again without a cover](../discovery/room-scan#compass-orientation). The scan's 3D viewer shows the same compass, but doesn't turn the view.
+
+### Marker photos {#markers}
+
+The photos taken during the scan run down the left of the room, newest first. Each placed photo has a **numbered pin** in the room.
+
+<Figure
+  src="/img/release/2026-12-23-markers.jpg"
+  alt="BMR Studio in View mode: a column of marker photos down the left edge, and in the room numbered green pins 8, 9 and 10 where the photos were taken"
+  caption="The scan's photos beside the room, with numbered pins."
+/>
+
+- **Click a photo** to turn the view toward its wall, with the whole room in sight, and open the photo beside the column. A photo with no place only opens.
+- **Shift + M** opens and closes the column. The Studio remembers your choice for each design. On a phone it starts closed.
+- Only the photos of the design's **own scan** show. A design not based on a scan has none.
 
 ### View settings {#view-settings}
 
@@ -254,24 +269,33 @@ Finer settings: **View settings** › **Lighting & environment**. The 3D view us
 
 **Photoreal** <FeatureToggleTag /> is a third mode, for photo-like pictures. See [Photoreal rendering](#photoreal) below.
 
-### BOM {#bom}
+### Items {#bom}
 
-In **View** and **Equipment** the **BOM** opens in a panel on the left. It lists **every item in the room**, from a catalog or not. The sections are the [four categories](../discovery/inventory#categories) of the Inventory: **Equipment**, **Infrastructure**, **Accessories** and **Cables**. Each line has the picture, name, category and maker, SKU and quantity. Cables are counted by type, with their lengths, and the ceiling's materials come last.
+**Items** is the list of everything in the design, in a panel on the left. It was called the BOM. Room › Documents › **BOM** keeps its name.
 
 <Figure
-  src="/img/design/studio-bom.png"
-  alt="The BOM panel with the sections Equipment 12, Infrastructure 4, Accessories 1 and Cables 7, each line with a picture, name, category and maker, SKU and quantity. One line, a cupboard, is marked Not in catalog and Detected, with its size"
+  src="/img/release/2026-12-23-items-select.jpg"
+  alt="The Items panel: the header with search, add and export, 3 selected, the Equipment section with a group of four items, and three Grand Executive Highback Chairs ticked"
   variant="inset"
-  maxWidth={320}
-  caption="The BOM. The amber line is an item with no catalog model."
+  maxWidth={240}
+  caption="Items, with three chairs ticked."
 />
 
-- **Click a line** to select its items in the room.
-- The list **follows your edits** as you make them: adding, replacing, deleting, undo and redo. You don't need to save first.
-- A line with no catalog model says **Not in catalog**, adds **Detected** if the scan found it, and gives its size.
-- An item of a placed [room configuration](default-room-configuration#placing-the-configuration) that doesn't fit is marked **Does not fit**. Hover for the reason.
-- **Download as PDF** or **Excel** from the panel's header. Not-in-catalog lines are included. The same row has **collapse all**.
-- **Hide BOM** closes the panel, **Show BOM** on the slim rail brings it back. Drag its edge to resize it.
+| Section | Holds |
+|---|---|
+| **Equipment** | Catalog items: devices, furniture, outlets |
+| **Generics** | Placeholder items, and the models placed for what the scan found |
+| **Shapes** | Boxes and cylinders |
+| **Cables** | One row per cable, with its length and both ends |
+| **Structure** | Floor, ceiling, walls, doors and windows |
+
+- **Each mode lists its own.** View shows all five, Equipment its items, Structurals the structure, Acoustics the treatment.
+- **Search** with the magnifier, or **Ctrl/Cmd + F**. It searches names and labels, opens the sections with a match, and keeps the search when you change mode. **Esc** clears it.
+- **Click a row** to select it in the room. **Select** puts a tick box on every row: tick several to move, turn, lock or delete them together. **Select all** takes only the rows shown.
+- **A group or a room configuration is one row.** Open it to see its items.
+- **Lock** an item from its row. An item of a placed [room configuration](default-room-configuration#placing-the-configuration) that doesn't fit is marked **Does not fit**. Hover for the reason.
+- **Export** in the header downloads the list as **PDF** or **Excel**. **+** opens the catalog.
+- The panel's edge button hides it, the slim rail brings it back. Drag its edge to resize it.
 
 ---
 
@@ -302,11 +326,16 @@ Walls, doors, windows and openings. Draw them from the **Build** tab. Surface ma
 <a id="-editing-in-the-3d-view" />
 
 <Figure
-  src="/img/design/studio-wall-handles.jpg"
-  alt="A wall selected in BMR Studio, highlighted in pink, with handles at both ends and in the centre. Above the room is the wall's toolbar: Center camera on Object, Rotate, Resize, Duplicate, Select all of type, Reset, Split and Delete"
-  caption="A selected wall, with handles at its ends and centre and its tools above it."
+  src="/img/release/2026-12-23-wall-edges.jpg"
+  alt="BMR Studio in Structurals mode: Wall 3 selected, tinted green, with orange edges, its length 5.52 and the corner angles 90.1° and 91.1° shown with a pencil to edit"
+  variant="inset"
+  maxWidth={660}
+  caption="A selected wall, with its length and corner angles to type in."
 />
 
+- **A selected wall turns green**, with its ends and top drawn as orange lines. Drag an end along the floor, or the top to set the height.
+- **Type a length or an angle** where it is shown, with the pencil. A new angle turns the wall about its corner, and the walls beyond follow, as one undo step.
+- **Joined walls glow green** at the joint. A picked end can be **disconnected** from the walls it touches, and moved back onto a corner to join again.
 - **Live dimensions** on walls, doors and windows while you draw or resize.
 - A **door** has a **Door type** (Glass or Solid), a **Hinge side (from inside)**, Left or Right, and **Opens** Inward or Outward. Its swing shows on the floor.
 - Hold **Shift** to snap wall ends to 22.5°. **Arrow keys** nudge doors and windows along their wall.
@@ -335,6 +364,17 @@ Place and arrange equipment, furniture, outlets, logos and murals. The **Room Co
 
 Equipment **snaps onto mounts** (VESA, rack, camera screw) and moves with them. Drag it off to detach.
 
+### Display mounts {#mounts}
+
+- **Pick a mount.** A display that only hangs on a mount offers the room's matching mounts, or a catalog mount it fits. Display and mount are placed together, as one group.
+- **Adjust** (key **4**) is in the action bar of an adjustable mount. Each mounting point shows an arrow for every way it moves. Drag one, or type the **Height** and **Sideways** travel in cm under **Adjustment**, within the range shown, such as **−40 to 5 cm**.
+
+<Figure
+  src="/img/release/2026-12-23-mount-adjust.jpg"
+  alt="A Dual Display Stand in Adjust mode: red and green arrows on its two mounting points, with the displays see-through behind"
+  caption="Adjust on a display stand: one pair of arrows per mounting point."
+/>
+
 ### Bundles <FeatureToggleTag /> {#bundles}
 
 <FeatureToggle />
@@ -355,7 +395,7 @@ The placed copy is independent: editing the bundle later doesn't change rooms th
 
 ### Panel murals {#panel-murals}
 
-A panel mural is your own picture printed across a group of acoustic panels. Create it under **Organisation › Preferences › Branding**, then place it from the **Branding** tab like any other item. It shows in the BOM as **Custom print**.
+A panel mural is your own picture printed across a group of acoustic panels. Create it under **Organisation › Preferences › Branding**, then place it from the **Branding** tab like any other item. It shows in Items as **Custom print**.
 
 ### LED walls {#led-walls}
 
@@ -371,42 +411,44 @@ An **LED cabinet** from the catalog is placed as an **LED wall**: a grid of that
 | **Viewing distance** | The closest comfortable seat, shown as **≥** a number of metres: one metre for each millimetre of pitch |
 | **Weight**, **Power** | The totals, when the cabinet's data states them. Power reads *typ.* and *max* |
 
-- The [BOM](#bom) counts every cabinet: a 4 × 4 wall is 16.
+- [Items](#bom) counts every cabinet: a 4 × 4 wall is 16.
 - **[Replace](#replace)** swaps the cabinet and keeps the columns and rows.
 
 ---
 
 ## <Icon name="edit" size="1em" /> Editing {#editing}
 
-Pick an item and its tools stand right above it. They step aside while you drag, resize or rotate it, and come back when you let go. The selection stays when you change mode.
+Pick an item and its **action bar** appears at the top of the room. The selection stays when you change mode.
 
 In **View**, if you can edit the design, an item you pick gets two buttons: **Edit**, which opens the mode that edits it, with the item still selected and the camera where it was, and **Delete**, which removes it at once and offers **Undo**. **Del** and undo work there too.
 
 The editing modes give more. Which buttons show depends on the item and the mode. [Cable mode](#cable-mode) has its own tools.
 
 <Figure
-  src="/img/design/studio-selection-toolbar.jpg"
-  alt="A chair selected in BMR Studio's Equipment mode, drawn in pink among the other chairs, with its toolbar above the room: Center camera on Object, Rotate, Resize, Duplicate, Repeat, Select all of type, Reset, Replace and Delete"
-  caption="A selected chair, with its tools above it."
+  src="/img/design/studio-action-bar.jpg"
+  alt="A chair selected in BMR Studio's Equipment mode, outlined in white, with a red and a blue move arrow and its length, width and height. Above the room is the action bar: Move 1, Rotate 2, Duplicate, Repeat, Replace, All of type, Lock and Delete"
+  caption="A selected chair, with the action bar above the room."
 />
 
 | Button | What it does |
 |---|---|
-| **Center camera on Object** | Frames the item. Also **F**. See [Moving the camera](#camera) |
-| **Rotate**, **Resize**, **Reset** | Turn it, change its size, put its rotation back to zero. A wall item goes back square to its wall |
+| **Move** (key **1**) | An arrow for each way the item may go. A wall item slides along its wall and up or down. Floor and table items lift on **Y** |
+| **Rotate** (**2**) | Rings for **Turn**, **Tilt** and **Roll**, or type the angle. **90°** and **Flip** are one click |
+| **Scale** (**3**) | Handles on each side, or type **L**, **W** and **H**. Only on items that can change size. Sizes snap to 5 cm, **Alt** for any size |
+| **Adjust** (**4**) | On an adjustable mount: see [Display mounts](#mounts) |
 | **Duplicate**, **Repeat** | A copy. A row or a grid of copies: [see below](#arrange) |
-| **Select all of type** | Every item like this one: [see below](#select-all-of-type) |
-| **Distribute**, **Align in a row**, **Align in a column** | For two or more free-standing items: [see below](#arrange) |
-| **Move to mount** | For equipment on a mount: choose another mount it fits |
 | **Replace** | Swap it for another item: [see below](#replace) |
-| **Split**, **Close gap** | For walls. **Split** cuts a wall in two where you click, **Esc** cancels. **Close gap** draws the wall between two selected walls that don't meet |
-| **Group**, **Ungroup** | Several items that select and move as one. **Detach from group** takes a single item out |
-| **Create bundle** <FeatureToggleTag /> | Saves the selection as a [bundle](#bundles) |
+| **All of type** | Every item like this one: [see below](#select-all-of-type) |
+| **Lock** | The item can't be picked, moved or deleted, so a click goes through to what is behind it. Unlock it from its row in [Items](#bom) |
 | **Delete** | Removes the item. **Del** does the same |
+| **More** | With several items selected: **Group**, **Create bundle** <FeatureToggleTag />, **Distribute**, **Align in a row** and **Align in a column** |
+| **Split**, **Close gap** | For walls. **Split** cuts a wall in two where you click, **Esc** cancels. **Close gap** draws the wall between two selected walls that don't meet |
 
-### Select all of type {#select-all-of-type}
+The last button docks the bar at the top of the screen, or keeps it beside the item. To frame the selection, use **Focus** in the [camera toolbar](#camera), or **F**. A group selects and moves as one. Ungroup it to change one of its items.
 
-Pick one item and press **Select all of type**. Every item like it is selected: the same catalog item, the same shape, or the same kind of thing, such as all the walls or all the doors. Only what the current mode lets you pick. Then change, move or delete them together.
+### All of type {#select-all-of-type}
+
+Pick one item and press **All of type**. Every item like it is selected: the same catalog item, the same shape, or the same kind of thing, such as all the walls or all the doors. Only what the current mode lets you pick. Then change, move or delete them together.
 
 A wall that the camera cuts away so you can look into the room is included, and shows see-through while it is selected. Items you hid yourself are not.
 
@@ -451,6 +493,8 @@ While you move an item in a row, a gap that is nearly the same as its neighbour'
 
 - A floor item snaps **flush against a wall**. With the grid on, it snaps by its **sides**.
 - A new wall item lands on a **free part of the wall**, or in front of what covers it.
+- **Lift** a floor or table item on its **Y** arrow. It stays at that height until you put it back down. Ceiling items drag along the ceiling.
+- Let go of an item or a room configuration **outside the room** and it stays there, in one piece. Drag it back in and it lands on a wall again.
 - Whatever stands between the camera and the selected item turns **see-through**, so you can see where a new item went.
 - A warning marks two items that really clash. They must share height as well as floor area, so a laptop on a table or a panel on the ceiling is left out. **View settings › Dimensions & guides › Placement warnings** hides the labels. That switch shows only while the design has a warning.
 
@@ -574,9 +618,25 @@ Check a route before you build from it.
 
 Recommends absorbers for the room and simulates the result against the **DIN 18041** target. You choose where treatment may go, then place and move the absorbers. Built on the room's [acoustic measurement](../../acoustics/acoustics-guide).
 
+### The Overview {#acoustics-overview}
+
+The **Overview** tab holds everything in one place: **Design | Measured**, the score, **Suggestions** and **Details**. Suggestions and Details fold.
+
+<Figure
+  src="/img/release/2026-12-23-acoustics-rt60.jpg"
+  alt="The Acoustics Overview: Design 4.1 and Measured 4.1, the score ring, the reverberation time chart with the measured curve in orange over the green target range, then Reverberation, Bass balance and Speech-to-noise"
+  variant="inset"
+  maxWidth={240}
+  caption="The Overview, with the RT60 chart opened."
+/>
+
+- **Open the score** for the **RT60** chart: the measurement in orange against the DIN 18041 target range. The chart scales to its data.
+- **Suggestions** goes step by step: where absorbers may go, the treatment, then **Place in room**.
+- A sound wave crosses the room as Acoustics opens. In Acoustics the room is see-through, and Items lists the treatment only.
+
 ### Room modes {#room-modes}
 
-In the **Diagnostics** tab, **Room modes** shows the notes the room booms on. Below the **Schroeder frequency** a single mode stands out, and bass traps treat it. Above it the modes blend into reverberation.
+Under **Details**, **Room modes** shows the notes the room booms on. Below the **Schroeder frequency** a single mode stands out, and bass traps treat it. Above it the modes blend into reverberation.
 
 <Figure
   src="/img/design/studio-room-modes.png"
@@ -619,14 +679,14 @@ A room can have several **designs**, and each design keeps its own **versions**.
 - **Switching mode saves too**, as a new version, if you have unsaved changes.
 - Cable changes **save automatically**.
 - If a save fails, BMR Studio says why and offers **Retry**. Unsaved changes from an earlier session can be **restored** when you reopen the design.
-- The **Versions** tab lists every version: **Activate** one to make it current, **Rename** or **Delete** the others.
+- **Version history**, in the design name's menu, lists every version with who saved it, when, and how many items it holds. **Restore** makes an older version the current one, marked **Restored from**. The one before is kept, and **Undo** takes the restore back. **Rename** a version in place, or delete it.
 
 <Figure
-  src="/img/design/studio-versions.png"
-  alt="The Versions tab listing the versions of a design, from Version 6 down to Initial Import. The current one is marked Active and has only Rename. The others have Activate, Rename and Delete"
+  src="/img/release/2026-12-23-version-history.jpg"
+  alt="The Version history dialog: Version 17 marked Current version, then Versions 16 to 12, each with the date, the number of elements and who saved it"
   variant="inset"
-  maxWidth={340}
-  caption="The Versions tab."
+  maxWidth={400}
+  caption="Version history, from the design name's menu."
 />
 
 ---
@@ -637,6 +697,7 @@ A room can have several **designs**, and each design keeps its own **versions**.
 
 - **Standard views** first (Overview, Floor plan, …), then **your saved views**.
 - **← / →** to step, jump to any view from the bar, switch to **High quality** or **[Photoreal](#photoreal)**, **take a screenshot**, **Esc** to stop.
+- On a phone or tablet, presenting keeps **Standard** quality. Switching to High quality says while it is being prepared.
 - People you [share a design](./share-a-design) with get a view-only viewer of their own, with **Full screen**.
 
 ### Saving your own views
@@ -664,7 +725,7 @@ In **View** mode, open the **Presentation** tab, set up the camera and click **S
 The same for Studio designs and AR Designs:
 
 1. Open the room's **Designs** tab.
-2. Check the 3D layout, the cables and the **BOM**.
+2. Check the 3D layout, the cables and **Items**.
 3. When the room is built to it, **Activate** the design — or **Set as active design** in BMR Studio, from the design's name menu in the toolbar.
 
 The Active Design is the room's record. See [Deploy](../deploy/).
@@ -699,7 +760,7 @@ BMR Studio also opens inside **BMR Mobile**, for reviewing a design on-site.
 | **iPad** | Reviewing on-site. Editing works, but is harder. |
 | **iPhone** | Preview only. |
 
-On a phone-sized screen every panel starts collapsed, so the room comes first. Only one panel is open at a time: opening the **BOM** folds the sidebar to its rail, and opening a sidebar tab hides the **BOM**.
+On a phone-sized screen every panel starts collapsed, so the room comes first. Only one panel is open at a time: opening **Items** folds the sidebar to its rail, and opening a sidebar tab hides **Items**.
 
 <Figure
   src="/img/release/2026-05-design-preview-app.jpg"
@@ -716,7 +777,7 @@ On a phone-sized screen every panel starts collapsed, so the room comes first. O
 - **Can't select something?** It's in another mode. Tap **Switch**.
 - **Review in View**: nothing moves by accident.
 - **Start from a scan**: a good scan means less fixing in Structurals.
-- **Every Save is a version**: go back from the **Versions** tab.
+- **Every Save is a version**: go back from **Version history** in the design name's menu.
 - **Save your views before a meeting**, then present with **Shift + F**.
 
 ---
